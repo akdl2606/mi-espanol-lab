@@ -681,7 +681,7 @@ function buildQuestions(w,t,mode){
  if(w.kind==="verb"&&t==="all"){const groups={};unseen.forEach(q=>{(groups[q.tense]||(groups[q.tense]=[])).push(q);});shuffleItems(Object.keys(groups)).forEach(ten=>{if(selected.length<11)selected.push(shuffleItems(groups[ten])[0]);});}
  const chosen=new Set(selected.map(q=>q.id)),rest=shuffleItems(unseen.filter(q=>!chosen.has(q.id)));
  while(selected.length<11&&rest.length)selected.push(rest.pop());selected=shuffleItems(selected);
- selected.forEach((q,i)=>{if(mode==="assembly"){q.type="assembly";q.question="한국어 뜻에 맞게 스페인어 단어를 올바른 순서로 배열하세요.";q.sub="문장 조립 · 어순과 문장 구조";q.answer=q.sourceSentence||q.answer;q.sentence=q.sourceSentence||q.sentence;q.tokens=String(q.sourceSentence||q.sentence||"").match(/\S+/g)||[];}else{q.type=mode==="input"?"input":(mode==="mixed"&&i%3===2?"input":"choice");if(q.type!=="input")q.choices=shuffleItems([...new Set((q.choices&&q.choices.length?q.choices:getVerbChoices(w,q)))]);}if(!q.question)q.question="문장과 상황을 보고 빈칸에 들어갈 표현을 골라 보세요.";});
+ selected.forEach((q,i)=>{if(mode==="assembly"){q.grammarBase=q.sub||q.grammar||"";q.type="assembly";q.question="한국어 뜻에 맞게 스페인어 단어를 올바른 순서로 배열하세요.";q.sub="문장 조립 · 어순과 문장 구조";q.answer=q.sourceSentence||q.answer;q.sentence=q.sourceSentence||q.sentence;q.tokens=String(q.sourceSentence||q.sentence||"").match(/\S+/g)||[];}else{q.grammarBase=q.sub||q.grammar||"";q.type=mode==="input"?"input":(mode==="mixed"&&i%3===2?"input":"choice");if(q.type!=="input")q.choices=shuffleItems([...new Set((q.choices&&q.choices.length?q.choices:getVerbChoices(w,q)))]);}if(!q.question)q.question="문장과 상황을 보고 빈칸에 들어갈 표현을 골라 보세요.";});
  selected.forEach(q=>seen.add(q.id));state.quizSeen[key]=Array.from(seen).slice(-pool.length);saveState();return selected;
 }
 function expandVerbExamples(){
@@ -717,7 +717,7 @@ function renderQuizQuestion(){
 const DAY_MS=24*60*60*1000;
 function grammarKey(q){
  if(q.tense&&tenseInfo[q.tense])return tenseInfo[q.tense][0].split(" · ")[0];
- return q.sub||q.grammar||"어휘·문맥";
+ return q.grammarBase||q.sub||q.grammar||"어휘·문맥";
 }
 function recordGrammarResult(q,correct){
  state.grammarStats=state.grammarStats||{};
@@ -738,7 +738,7 @@ function scheduleReviewCard(q,word,correct){
   card={questionId:id,wordId:word.id,lemma:word.lemma,meaning:word.meaning,
    question:q.question||"문장과 상황을 보고 빈칸에 들어갈 표현을 골라 보세요.",
    sentence:q.sentence||q.sourceSentence||"",sourceSentence:q.sourceSentence||q.sentence||"",
-   translation:q.translation||"",gloss:q.gloss||"",situation:q.situation||"",sub:q.sub||"",
+   translation:q.translation||"",gloss:q.gloss||"",situation:q.situation||"",sub:q.sub||"",grammarBase:q.grammarBase||"",
    answer:q.answer,explain:q.explain||"",choices:Array.isArray(q.choices)?q.choices.slice():[],
    tokens:Array.isArray(q.tokens)?q.tokens.slice():[],type:q.type||"choice",tense:q.tense||"",
    repetitions:correct?1:0,intervalDays:1,correctCount:correct?1:0,wrongCount:correct?0:1,
@@ -749,7 +749,7 @@ function scheduleReviewCard(q,word,correct){
   card.question=q.question||card.question;card.sentence=q.sentence||card.sentence;
   card.sourceSentence=q.sourceSentence||card.sourceSentence;card.translation=q.translation||card.translation;
   card.gloss=q.gloss||card.gloss;card.situation=q.situation||card.situation;
-  card.sub=q.sub||card.sub;card.answer=q.answer;card.explain=q.explain||card.explain;
+  card.sub=q.sub||card.sub;card.grammarBase=q.grammarBase||card.grammarBase||"";card.answer=q.answer;card.explain=q.explain||card.explain;
   card.choices=Array.isArray(q.choices)&&q.choices.length?q.choices.slice():card.choices;
   card.tokens=Array.isArray(q.tokens)&&q.tokens.length?q.tokens.slice():card.tokens;
   card.type=q.type||card.type;card.tense=q.tense||card.tense;
@@ -761,7 +761,7 @@ function scheduleReviewCard(q,word,correct){
 }
 function reviewCardToQuestion(card){
  const q={id:card.questionId,wordId:card.wordId,question:card.question||"문장과 상황을 보고 빈칸에 들어갈 표현을 골라 보세요.",
-  sub:card.sub||"간격 반복 복습",cloze:true,sentence:card.sentence,sourceSentence:card.sourceSentence,
+  sub:card.sub||"간격 반복 복습",grammarBase:card.grammarBase||"",cloze:true,sentence:card.sentence,sourceSentence:card.sourceSentence,
   translation:card.translation,gloss:card.gloss,situation:card.situation,answer:card.answer,
   explain:card.explain,type:card.type||"choice",tense:card.tense,tokens:Array.isArray(card.tokens)?card.tokens.slice():[],isReview:true};
  if(q.type==="choice")q.choices=shuffleItems([...new Set((card.choices||[]).includes(card.answer)?card.choices:[card.answer,...(card.choices||[])])]);
@@ -788,7 +788,7 @@ function recordWrongAnswer(q,word,value){
   item={questionId:questionId,wordId:wordId,lemma:word.lemma,meaning:word.meaning,
    question:q.question||"문장과 상황을 보고 빈칸에 들어갈 표현을 골라 보세요.",
    sentence:q.sentence||q.sourceSentence||"",sourceSentence:q.sourceSentence||q.sentence||"",
-   translation:q.translation||"",gloss:q.gloss||"",situation:q.situation||"",sub:q.sub||q.grammar||"",
+   translation:q.translation||"",gloss:q.gloss||"",situation:q.situation||"",sub:q.sub||q.grammar||"",grammarBase:q.grammarBase||"",
    answer:q.answer,explain:q.explain||"",choices:Array.isArray(q.choices)?q.choices.slice():[],
    type:q.type||"choice",tokens:Array.isArray(q.tokens)?q.tokens.slice():[],tense:q.tense||"",wrongCount:1,reviewAttempts:0,
    firstWrongAt:Date.now(),lastWrongAt:Date.now(),lastWrongAnswer:String(value??"")};
@@ -802,7 +802,7 @@ function resolveWrongAnswer(questionId){
 }
 function getReviewQuestion(item){
  const q={id:item.questionId,wordId:item.wordId,question:item.question||"문장과 상황을 보고 빈칸에 들어갈 표현을 골라 보세요.",
-  sub:item.sub||"오답 복습",cloze:true,sentence:item.sentence,sourceSentence:item.sourceSentence,
+  sub:item.sub||"오답 복습",grammarBase:item.grammarBase||"",cloze:true,sentence:item.sentence,sourceSentence:item.sourceSentence,
   translation:item.translation,gloss:item.gloss,situation:item.situation,answer:item.answer,
   explain:item.explain,type:item.type||"choice",tokens:Array.isArray(item.tokens)?item.tokens.slice():[],tense:item.tense,isReview:true};
  if(q.type==="choice"){
@@ -812,8 +812,8 @@ function getReviewQuestion(item){
  return q;
 }
 function renderReview(){
- const now=Date.now(),cards=state.reviewCards||[],due=cards.filter(x=>(x.nextReviewAt||0)<=now).sort((a,b)=>(a.nextReviewAt||0)-(b.nextReviewAt||0)),upcoming=cards.filter(x=>(x.nextReviewAt||0)>now).sort((a,b)=>a.nextReviewAt-b.nextReviewAt).slice(0,4);
- const srsSummary=document.getElementById("srsSummary");if(srsSummary)srsSummary.innerHTML='<div class="srs-metrics"><div><strong>'+due.length+'</strong><small>오늘 복습</small></div><div><strong>'+cards.length+'</strong><small>전체 학습 카드</small></div><div><strong>'+upcoming.length+'</strong><small>예정된 복습</small></div></div>';
+ const now=Date.now(),cards=state.reviewCards||[],due=cards.filter(x=>(x.nextReviewAt||0)<=now).sort((a,b)=>(a.nextReviewAt||0)-(b.nextReviewAt||0)),future=cards.filter(x=>(x.nextReviewAt||0)>now).sort((a,b)=>a.nextReviewAt-b.nextReviewAt),upcoming=future.slice(0,4);
+ const srsSummary=document.getElementById("srsSummary");if(srsSummary)srsSummary.innerHTML='<div class="srs-metrics"><div><strong>'+due.length+'</strong><small>오늘 복습</small></div><div><strong>'+cards.length+'</strong><small>전체 학습 카드</small></div><div><strong>'+future.length+'</strong><small>예정된 복습</small></div></div>';
  const dueBtn=document.getElementById("srsDueBtn");if(dueBtn){dueBtn.disabled=!due.length;dueBtn.textContent=due.length?"오늘 복습 시작하기 ("+due.length+"문제)":"오늘 예정된 복습이 없습니다";dueBtn.onclick=startSpacedReview;}
  const up=document.getElementById("srsUpcoming");if(up)up.innerHTML=upcoming.length?'<div class="srs-upcoming-title">다음 복습 일정</div>'+upcoming.map(x=>'<div class="srs-upcoming-row"><span>'+esc(x.lemma)+' · '+esc(x.sub||"문장 연습")+'</span><strong>'+formatReviewDate(x.nextReviewAt)+'</strong></div>').join(""):' <div class="srs-upcoming-empty">퀴즈를 풀면 다음 복습 일정이 자동으로 만들어집니다.</div>';
  const list=(state.wrongAnswers||[]).slice().sort((a,b)=>(b.lastWrongAt||0)-(a.lastWrongAt||0));
