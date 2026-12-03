@@ -572,6 +572,43 @@ function generateNonVerbCandidates(w){
  }else if(w.category==="형용사"){
   const fs=adjectiveForms(w),pick=(g,n)=>w.lemma.endsWith("o")?(g==="f"?fs[n==="pl"?3:1]:fs[n==="pl"?2:0]):(n==="pl"?fs[1]:fs[0]);
   [["El coche es ","m","sg","그 자동차는 "+w.meaning+"."],["La casa es ","f","sg","그 집은 "+w.meaning+"."],["Los coches son ","m","pl","그 자동차들은 "+w.meaning+"."],["Las casas son ","f","pl","그 집들은 "+w.meaning+"."],["Una persona es ","f","sg","한 사람은 "+w.meaning+"."]].forEach((x,i)=>{const ans=pick(x[1],x[2]),q=makeBlankQuestion(w.id+"|a|"+i,x[0]+ans+".",ans,x[3],"명사와 형용사의 성과 수를 일치시키는 상황","형용사 · 성·수 일치","형용사는 설명하는 명사의 성과 수에 맞춰 형태가 달라질 수 있습니다.",fs);if(q)out.push(q);});
+ }else if(w.category==="부사"){
+  const bank={
+   muy:[["El café está _____ caliente.","muy","커피가 매우 뜨거워.","muy는 형용사나 부사의 정도를 높입니다."],["Estoy _____ cansado hoy.","muy","나는 오늘 매우 피곤해.","정도를 나타내는 부사입니다."],["Hablas _____ rápido.","muy","너는 매우 빠르게 말해.","부사가 다른 부사를 수식합니다."],["La película es _____ interesante.","muy","그 영화는 매우 흥미로워.","형용사 앞에서 정도를 나타냅니다."]],
+   bien:[["María canta _____.","bien","마리아는 노래를 잘해.","bien은 동작이 어떻게 이루어지는지 설명합니다."],["Estoy _____, gracias.","bien","나는 잘 지내, 고마워.","안부에 답할 때 쓰는 상태 표현입니다."],["Hablas español muy _____.","bien","너는 스페인어를 매우 잘 말해.","동사의 수행 상태를 설명합니다."]],
+   mal:[["Hoy me encuentro _____.","mal","오늘 나는 몸 상태가 좋지 않아.","mal은 상태나 동작이 좋지 않음을 나타냅니다."],["Duermo _____.","mal","나는 잠을 잘 못 자.","동작이 어떻게 이루어지는지 설명합니다."],["La comida sabe _____.","mal","음식 맛이 이상해.","상태나 결과를 평가합니다."]],
+   siempre:[["_____ desayuno a las ocho.","siempre","나는 항상 8시에 아침을 먹어.","빈도부사는 반복되는 습관을 나타냅니다."],["Voy _____ al trabajo en metro.","siempre","나는 항상 지하철로 출근해.","빈도 표현이 동사와 함께 쓰입니다."],["Ella _____ llega temprano.","siempre","그녀는 항상 일찍 도착해.","항상 반복되는 행동을 나타냅니다."]],
+   nunca:[["Yo _____ bebo café por la noche.","nunca","나는 밤에는 커피를 절대 마시지 않아.","nunca는 빈도를 부정합니다."],["_____ he estado en México.","nunca","나는 멕시코에 한 번도 가본 적이 없어.","현재완료와 함께 경험을 부정할 수 있습니다."],["Mi hermano _____ llega tarde.","nunca","내 형제는 절대 늦게 도착하지 않아.","반복되지 않는 일을 나타냅니다."]],
+   ahora:[["_____ estoy estudiando español.","ahora","지금 나는 스페인어를 공부하고 있어.","현재 시점을 나타내는 부사입니다."],["No puedo hablar _____; estoy ocupado.","ahora","지금은 말할 수 없어. 바빠.","현재 시점의 상황을 설명합니다."],["_____ vivimos en Seúl.","ahora","우리는 지금 서울에 살아.","현재와 과거를 구분하는 시간 표현입니다."]],
+   aquí:[["Ven _____, por favor.","aquí","부탁이니 여기로 와.","말하는 사람 가까운 장소를 가리킵니다."],["Estoy _____ con mis amigos.","aquí","나는 친구들과 여기에 있어.","장소를 나타내는 부사입니다."],["Deja el libro _____.","aquí","책을 여기에 놓아.","가까운 위치를 가리킵니다."]],
+   allí:[["El banco está _____, al lado del cine.","allí","은행은 저기, 영화관 옆에 있어.","말하는 사람에게서 떨어진 장소를 가리킵니다."],["Mis amigos viven _____.","allí","내 친구들은 저기에 살아.","장소를 나타내는 부사입니다."],["Vamos _____ mañana.","allí","우리는 내일 그곳에 가.","대화에서 이미 언급한 장소를 가리킬 수 있습니다."]],
+   también:[["Yo _____ quiero aprender español.","también","나도 스페인어를 배우고 싶어.","앞의 내용에 같은 사실을 덧붙입니다."],["Mi hermana _____ estudia inglés.","también","내 여동생도 영어를 공부해.","추가 정보를 연결합니다."],["A mí _____ me gusta el café.","también","나도 커피를 좋아해.","동의하거나 공통점을 나타냅니다."]],
+   quizá:[["_____ vamos al cine mañana.","quizá","우리는 내일 영화관에 갈지도 몰라.","가능성이나 불확실성을 나타냅니다."],["_____ llueve esta tarde.","quizá","오늘 오후에 비가 올지도 몰라.","확정되지 않은 예측을 표현합니다."],["_____ tiene razón.","quizá","그 사람이 맞을지도 몰라.","확신이 없음을 나타냅니다."]]
+  };
+  (bank[w.id]||[]).forEach((x,i)=>{const distract=["muy","bien","mal","siempre","nunca","ahora","aquí","allí","también","quizá"].filter(v=>v!==w.id).sort(()=>Math.random()-.5).slice(0,3);const q=makeBlankQuestion(w.id+"|adv|"+i,x[0],x[1],x[2],"문맥에 알맞은 부사를 넣는 상황","부사 · 의미와 위치",x[3],[w.id,...distract]);if(q)out.push(q);});
+ }else if(w.category==="전치사"){
+  const bank={
+   de:[["Soy _____ Corea.","de","나는 한국 출신이야.","출신이나 기점을 나타냅니다."],["El libro _____ Ana es nuevo.","de","아나의 책은 새것이야.","소유 관계를 나타냅니다."],["Vengo _____ casa.","de","나는 집에서 와.","출발점을 나타냅니다."]],
+   a:[["Mañana voy _____ Madrid.","a","내일 나는 마드리드에 가.","이동의 목적지를 나타냅니다."],["Doy el libro _____ Ana.","a","나는 아나에게 책을 줘.","간접목적어의 대상을 나타냅니다."],["Empiezo _____ estudiar.","a","나는 공부하기 시작해.","일부 동사 뒤 동사원형과 결합합니다."]],
+   en:[["Vivo _____ Seúl.","en","나는 서울에 살아.","거주 장소를 나타냅니다."],["Estoy _____ casa.","en","나는 집에 있어.","위치나 장소를 나타냅니다."],["Voy _____ tren.","en","나는 기차로 가.","교통수단을 나타낼 수 있습니다."]],
+   con:[["Voy _____ mis amigos.","con","나는 친구들과 가.","동행을 나타냅니다."],["Escribo _____ un bolígrafo.","con","나는 펜으로 써.","도구나 수단을 나타냅니다."],["Café _____ leche, por favor.","con","우유가 들어간 커피 주세요.","함께 포함된 것을 나타냅니다."]],
+   para:[["Este regalo es _____ ti.","para","이 선물은 너를 위한 거야.","수혜자나 목적을 나타냅니다."],["Estudio _____ el examen.","para","나는 시험을 위해 공부해.","목적을 나타냅니다."],["Este tren sale _____ Madrid.","para","이 기차는 마드리드행이야.","목적지나 방향을 나타낼 수 있습니다."]],
+   por:[["Camino _____ el parque.","por","나는 공원을 지나 걸어.","경로나 통과 장소를 나타냅니다."],["Gracias _____ tu ayuda.","por","도와줘서 고마워.","이유나 원인을 나타냅니다."],["Trabajo _____ la mañana.","por","나는 오전에 일해.","시간대를 나타낼 수 있습니다."]],
+   sin:[["Café _____ azúcar, por favor.","sin","설탕 없는 커피 주세요.","무언가가 없음을 나타냅니다."],["No puedo vivir _____ música.","sin","나는 음악 없이는 살 수 없어.","부재나 결핍을 나타냅니다."]],
+   sobre:[["El libro está _____ la mesa.","sobre","책은 탁자 위에 있어.","물리적 위치를 나타냅니다."],["Hablamos _____ música.","sobre","우리는 음악에 관해 이야기해.","주제를 나타냅니다."]],
+   entre:[["El banco está _____ el cine y la escuela.","entre","은행은 영화관과 학교 사이에 있어.","둘 이상의 대상 사이를 나타냅니다."],["Estoy _____ amigos.","entre","나는 친구들 사이에 있어.","여러 대상 사이의 위치를 나타냅니다."]]
+  };
+  (bank[w.id]||[]).forEach((x,i)=>{const distract=["a","de","en","con","para","por","sin","sobre","entre"].filter(v=>v!==w.id).sort(()=>Math.random()-.5).slice(0,3);const q=makeBlankQuestion(w.id+"|prep|"+i,x[0],x[1],x[2],"문맥에 맞는 전치사를 선택하는 상황","전치사 · 문장 구조",x[3],[w.id,...distract]);if(q)out.push(q);});
+ }else if(w.category==="접속사·기능어"){
+  const bank={
+   y:[["Tengo un perro _____ un gato.","y","나는 개 한 마리와 고양이 한 마리가 있어.","y는 두 대상을 연결합니다."],["Ana _____ Luis estudian español.","y","아나와 루이스는 스페인어를 공부해.","두 주어를 연결합니다."],["Estudio español _____ inglés.","y","나는 스페인어와 영어를 공부해.","같은 종류의 정보를 덧붙입니다."]],
+   o:[["¿Quieres té _____ café?","o","차 또는 커피를 원해?","o는 선택지를 연결합니다."],["Podemos ir hoy _____ mañana.","o","우리는 오늘이나 내일 갈 수 있어.","대안을 제시합니다."]],
+   pero:[["Quiero salir, _____ estoy cansado.","pero","나가고 싶지만 피곤해.","pero는 대조되는 내용을 연결합니다."],["Es pequeño, _____ es cómodo.","pero","작지만 편안해.","앞뒤 내용을 대조합니다."]],
+   porque:[["No salgo _____ llueve.","porque","비가 오기 때문에 외출하지 않아.","porque는 이유를 설명합니다."],["Estudio español _____ me gusta.","porque","나는 스페인어가 좋아서 공부해.","이유를 뒤에 연결합니다."]],
+   que:[["Creo _____ es fácil.","que","나는 그것이 쉽다고 생각해.","que는 생각이나 말의 내용을 이끄는 절에 사용됩니다."],["Quiero _____ vengas.","que","네가 오기를 원해.","que 뒤에 새로운 절이 이어집니다."]],
+   cuando:[["Te llamo _____ llego a casa.","cuando","집에 도착하면 너에게 전화할게.","cuando는 시간 관계를 연결합니다."],["_____ era niño, vivía aquí.","cuando","어렸을 때 나는 여기에 살았어.","시간을 나타내는 종속절을 이끕니다."]]
+  };
+  (bank[w.id]||[]).forEach((x,i)=>{const distract=["y","o","pero","porque","que","cuando"].filter(v=>v!==w.id).sort(()=>Math.random()-.5).slice(0,3);const q=makeBlankQuestion(w.id+"|conj|"+i,x[0],x[1],x[2],"앞뒤 문장의 논리 관계를 연결하는 상황","접속사 · 문장 연결",x[3],[w.id,...distract]);if(q)out.push(q);});
  }else{
   const xs=w.examples||[];
   xs.forEach((ex,i)=>{const q=makeBlankQuestion(w.id+"|ex|"+i,ex[0],w.lemma,ex[1],"예문 속 문맥에 맞는 단어를 확인하는 상황",w.category+" · 문맥과 어휘",ex[2]||"문장 전체의 뜻과 단어의 쓰임을 확인하세요.",[w.lemma].concat(words.filter(x=>x.category===w.category&&x.id!==w.id).slice(0,3).map(x=>x.lemma)));if(q)out.push(q);});
@@ -579,16 +616,16 @@ function generateNonVerbCandidates(w){
  return out;
 }
 function shuffleItems(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
-function getVerbChoices(w,q){const f=forms(w),same=f[q.tense]||[],all=Object.values(f).flat().filter(x=>typeof x==="string"&&x.trim()),pool=[...new Set([...same,...all].filter(x=>x&&x!==q.answer))];return [q.answer,...shuffleItems(pool).slice(0,3)];}
+function getVerbChoices(w,q){const f=forms(w),same=f[q.tense]||[],all=Object.values(f).flat().filter(x=>typeof x==="string"&&x.trim()),pool=[...new Set([...same,...all].filter(x=>x&&x!==q.answer))];return shuffleItems([q.answer,...shuffleItems(pool).slice(0,3)]);}
 function buildQuestions(w,t,mode){
  const pool=w.kind==="verb"?generateVerbCandidates(w,t):generateNonVerbCandidates(w);if(!pool.length)return [];
  const key=w.id+"::"+(t||"all");state.quizSeen=state.quizSeen||{};let seen=new Set(state.quizSeen[key]||[]);let unseen=pool.filter(q=>!seen.has(q.id));
- if(unseen.length<Math.min(10,pool.length)){seen.clear();unseen=pool.slice();}
+ if(unseen.length<Math.min(11,pool.length)){seen.clear();unseen=pool.slice();}
  let selected=[];
- if(w.kind==="verb"&&t==="all"){const groups={};unseen.forEach(q=>{(groups[q.tense]||(groups[q.tense]=[])).push(q);});shuffleItems(Object.keys(groups)).forEach(ten=>{if(selected.length<10)selected.push(shuffleItems(groups[ten])[0]);});}
+ if(w.kind==="verb"&&t==="all"){const groups={};unseen.forEach(q=>{(groups[q.tense]||(groups[q.tense]=[])).push(q);});shuffleItems(Object.keys(groups)).forEach(ten=>{if(selected.length<11)selected.push(shuffleItems(groups[ten])[0]);});}
  const chosen=new Set(selected.map(q=>q.id)),rest=shuffleItems(unseen.filter(q=>!chosen.has(q.id)));
- while(selected.length<10&&rest.length)selected.push(rest.pop());selected=shuffleItems(selected);
- selected.forEach((q,i)=>{q.type=mode==="input"?"input":(mode==="mixed"&&i%3===2?"input":"choice");if(q.type!=="input"&&!q.choices)q.choices=getVerbChoices(w,q);});
+ while(selected.length<11&&rest.length)selected.push(rest.pop());selected=shuffleItems(selected);
+ selected.forEach((q,i)=>{q.type=mode==="input"?"input":(mode==="mixed"&&i%3===2?"input":"choice");if(q.type!=="input"){q.choices=shuffleItems([...new Set((q.choices&&q.choices.length?q.choices:getVerbChoices(w,q))) ]);}});
  selected.forEach(q=>seen.add(q.id));state.quizSeen[key]=Array.from(seen).slice(-pool.length);saveState();return selected;
 }
 function expandVerbExamples(){
