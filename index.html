@@ -161,6 +161,119 @@
   .word-item strong{font-size:14px}
 }
 
+
+/* Native-feeling mobile learning app redesign */
+@media(max-width:700px){
+  :root{--paper:#f4f7f1;--green:#176b4b;--green2:#e5f2e9}
+  html,body{width:100%;max-width:100%;overflow-x:hidden;background:var(--paper)}
+  body{font-size:16px;line-height:1.55}
+  .app{display:block;width:100%;min-height:100dvh;overflow-x:clip;padding:0 0 calc(78px + env(safe-area-inset-bottom))}
+  .main{width:100%;max-width:100%;min-width:0;padding:0 0 26px}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(244,247,241,.96);backdrop-filter:blur(12px);margin:0;padding:12px 16px 10px;border-bottom:1px solid #e5ebe3;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .topbar>div:first-child{flex:1 1 100%;min-width:0}
+  .eyebrow{font-size:9px;letter-spacing:1.4px}
+  h1{font-size:21px;line-height:1.25;letter-spacing:-.5px;margin-top:3px}
+  .top-right{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .top-right .pill,.avatar{display:none}
+  .font-controls{padding:3px 5px;border-radius:99px;gap:4px}
+  .font-controls button{height:32px;min-width:36px;border-radius:99px;font-size:14px}
+  .font-controls span{font-size:11px;min-width:42px}
+  .install-btn{height:34px;padding:0 13px;border-radius:99px;font-size:12px}
+  .view{padding:0 14px}
+  .hero{display:block;margin:12px 0 12px;padding:17px 16px;border-radius:20px;background:linear-gradient(135deg,#e6f3e9,#f0f5e8);border:1px solid #dceade}
+  .hero h2{font-size:18px;line-height:1.4;margin:0 0 6px}
+  .hero p{font-size:13px;line-height:1.55}
+  .hero-tag{display:inline-flex;margin-top:12px;padding:7px 10px;border-radius:99px;font-size:9px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 15px}
+  .stat{min-width:0;padding:11px 9px;border-radius:15px;box-shadow:0 3px 12px rgba(20,45,30,.035)}
+  .stat-label{font-size:10px;line-height:1.35}
+  .stat-value{font-size:22px;line-height:1.2}
+  .stat-foot{font-size:9px;line-height:1.35}
+  .workspace{display:flex;flex-direction:column;gap:13px;width:100%;min-width:0}
+  .panel{border-radius:19px;box-shadow:0 4px 18px rgba(25,48,33,.045)}
+  .word-panel{position:static;width:100%;padding:15px 13px}
+  .panel-title{margin-bottom:10px}
+  .panel-title strong{font-size:16px}
+  .small-muted{font-size:11px}
+  .search{height:47px;padding:0 14px;font-size:15px;border-radius:13px}
+  #categoryFilter{height:44px;font-size:14px!important;border-radius:12px;margin-top:8px!important}
+  .word-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-height:330px;overflow-y:auto;overflow-x:hidden;margin-top:11px}
+  .word-item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;width:100%;min-height:72px;padding:11px 12px;border:1px solid #e8ede6;border-radius:14px;background:#fff;box-shadow:0 2px 7px rgba(20,40,25,.025)}
+  .word-item.active{background:#e9f5ec;border:1.5px solid #83b493}
+  .word-item strong{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+  .word-item small{font-size:12px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+  .word-item .level{display:none}
+  .detail{width:100%;min-width:0;min-height:0;padding:16px 13px;border-radius:19px;overflow:hidden}
+  .word-head{gap:10px;padding-bottom:13px;flex-wrap:wrap}
+  .word-title{min-width:0;gap:8px}
+  .word-title h2{font-size:36px;line-height:1}
+  .verb-tag{font-size:11px}
+  .word-sub{font-size:13px;line-height:1.5}
+  .head-actions{margin-left:auto}
+  .icon-btn{width:40px;height:40px;border-radius:12px;font-size:18px}
+  .meaning{margin:13px 0;padding:14px;border-radius:15px}
+  .meaning strong{font-size:16px}
+  .meaning p{font-size:14px;line-height:1.6}
+  .detail-tabs{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:14px 0 17px;padding:0 0 8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .detail-tabs::-webkit-scrollbar{display:none}
+  .detail-tabs button{flex:0 0 auto;min-height:42px;padding:9px 13px;border:1px solid #e4eae2;border-radius:99px;background:#fff;font-size:13px}
+  .detail-tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+  .section-head{align-items:flex-start;gap:8px}
+  .section-head h3{font-size:18px}
+  .section-head p{font-size:12px;line-height:1.5}
+  .cards-2,.expression{grid-template-columns:1fr}
+  .mini-card{padding:14px;border-radius:14px}
+  .mini-card h4{font-size:15px}
+  .mini-card p{font-size:14px;line-height:1.6}
+  .callout,.mistake,.note{font-size:13px;line-height:1.65;padding:13px;border-radius:13px}
+  .conj-subtabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding-bottom:7px;scrollbar-width:none}
+  .conj-subtabs::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-size:12px;padding:9px 13px;min-height:39px}
+  .conj-desc{font-size:13px;line-height:1.6;margin:2px 0 12px}
+  .table-wrap{width:100%;max-width:100%;overflow-x:auto;border-radius:13px;-webkit-overflow-scrolling:touch}
+  table{font-size:14px;min-width:310px}
+  th{font-size:12px}
+  th,td{padding:13px 12px}
+  .example-list{gap:10px}
+  .example{padding:14px;border-radius:14px}
+  .example .es{font-size:16px;line-height:1.5}
+  .example .ko{font-size:14px;line-height:1.55}
+  .example .why{font-size:12px;line-height:1.5}
+  .speak{width:38px;height:38px;border-radius:12px}
+  .btn{min-height:46px;padding:11px 17px;border-radius:13px;font-size:14px}
+  .quiz-launch{padding:15px;border-radius:15px;align-items:stretch;flex-direction:column}
+  .quiz-launch strong{font-size:16px}
+  .quiz-launch p{font-size:13px;line-height:1.55}
+  .page-panel{padding:17px 14px;border-radius:19px}
+  .page-panel h2{font-size:22px}
+  .page-panel>p{font-size:14px;line-height:1.6}
+  .quiz-config,.history-grid{grid-template-columns:1fr;gap:9px}
+  .config-card{padding:13px;border-radius:13px}
+  .config-card label{font-size:12px}
+  .config-card select,.select{min-height:44px;font-size:14px}
+  .quizbox{padding:14px;border-radius:16px}
+  .question{font-size:19px;line-height:1.5}
+  .answer{min-height:49px;padding:12px 14px;font-size:14px;border-radius:13px}
+  .input-row{flex-wrap:wrap}
+  .input-row input{min-height:48px;font-size:16px}
+  .footer-note{font-size:10px;line-height:1.5;padding:0 14px;margin:18px 0}
+  .mobile-nav.app-tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;width:100%;height:auto;min-height:65px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(20,37,31,.97);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -5px 22px rgba(15,35,25,.13)}
+  .mobile-nav.app-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:48px;padding:3px 2px;border:0;border-radius:12px;background:transparent;color:#b9c9bf;font-size:11px;font-weight:650}
+  .mobile-nav.app-tabs button span{font-size:21px;line-height:1.2}
+  .mobile-nav.app-tabs button.active{color:#d8ed9b;background:rgba(216,237,155,.09)}
+  .install-help{align-items:flex-end;padding:12px}
+  .install-card{border-radius:22px 22px 16px 16px;padding:22px}
+}
+@media(max-width:380px){
+  .view{padding-left:10px;padding-right:10px}
+  .topbar{padding-left:12px;padding-right:12px}
+  .stats{gap:6px}
+  .stat{padding:9px 7px}
+  .word-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .word-item{padding:9px;min-height:68px}
+  .word-item strong{font-size:15px}
+}
+
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="brand-mark">ñ</div><div><div class="brand-name">Mi Español Lab</div><div class="brand-sub">PERSONAL LANGUAGE LAB</div></div></div><div><div class="nav-label">학습 메뉴</div><nav class="nav"><button class="active" data-view="dictionary"><span class="nav-icon">⌕</span>단어 연구실</button><button data-view="quiz"><span class="nav-icon">✳</span>문장 퀴즈</button><button data-view="progress"><span class="nav-icon">▥</span>내 학습 기록</button></nav></div><div class="sidebar-note"><strong>오늘의 학습 가이드</strong>단어를 고른 뒤 활용표를 보고, 예문을 소리 내어 읽고, 퀴즈로 확인해 보세요.</div><div class="side-footer">ESPAÑOL DE ESPAÑA · A1–A2</div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">YOUR PERSONAL SPANISH WORKSPACE</div><h1 id="pageTitle">단어를 깊이 이해하는 시간</h1></div><div class="top-right"><span class="pill">🇪🇸 스페인 본토식 · vosotros 포함</span>
@@ -169,7 +282,7 @@
 <section class="view active" id="view-dictionary"><div class="hero"><div><h2>한 단어를 알면, 문장이 보이기 시작해요.</h2><p>뜻만 외우지 말고 시제·법·활용·결합 표현과 예문까지 연결해서 학습하세요.</p></div><div class="hero-tag">PALABRA → GRAMÁTICA → USO</div></div><div class="stats"><div class="stat"><div class="stat-label">등록된 학습 단어</div><div class="stat-value" id="totalWords">8</div><div class="stat-foot">A1 기초 어휘 100개를 품사별로 학습해요</div></div><div class="stat"><div class="stat-label">학습 완료 단어</div><div class="stat-value" id="masteredCount">0</div><div class="stat-foot">직접 완료 표시한 단어</div></div><div class="stat"><div class="stat-label">누적 퀴즈 정답</div><div class="stat-value" id="correctCount">0</div><div class="stat-foot">이 브라우저에 저장됩니다</div></div></div><div class="workspace"><section class="panel word-panel"><div class="panel-title"><strong>내 단어장</strong><span class="small-muted" id="wordCount">100 WORDS</span></div><input class="search" id="wordSearch" placeholder="스페인어 또는 한국어로 검색…"><select class="select" id="categoryFilter" style="width:100%;margin-top:9px"><option value="all">전체 단어 100개</option><option value="동사">동사 40개</option><option value="명사">명사 20개</option><option value="형용사">형용사 15개</option><option value="부사">부사 10개</option><option value="전치사">전치사 9개</option><option value="접속사/기능어">접속사·기능어 6개</option></select><div class="word-list" id="wordList"></div></section><section class="panel detail" id="wordDetail"></section></div></section>
 <section class="view" id="view-quiz"><section class="panel page-panel"><div class="eyebrow">PRACTICE & CHECK</div><h2>문장으로 익히는 스페인어</h2><p>동사는 활용형을, 그 외 품사는 뜻과 문장 속 쓰임을 점검합니다.</p><div class="quiz-config"><div class="config-card"><label>학습 단어</label><select class="select" id="quizWord"></select></div><div class="config-card"><label>문법 범위</label><select class="select" id="quizTense"><option value="all">전체 활용</option><option value="present">현재형</option><option value="indefinido">단순과거</option><option value="imperfect">불완료과거</option><option value="future">미래형</option><option value="subjunctive">현재 접속법</option><option value="imperative">명령형</option></select></div><div class="config-card"><label>문제 유형</label><select class="select" id="quizMode"><option value="mixed">혼합형</option><option value="choice">객관식</option><option value="input">직접 입력</option></select></div></div><button class="btn" id="startQuiz">퀴즈 시작하기 →</button><div id="quizArea"></div></section></section>
 <section class="view" id="view-progress"><section class="panel page-panel"><div class="eyebrow">YOUR LEARNING HISTORY</div><h2>나의 학습 기록</h2><p>학습 완료와 퀴즈 결과는 현재 사용 중인 브라우저에 저장돼요.</p><div class="history-grid" id="historyStats"></div><h3 style="font-size:calc(14px * var(--font-scale,1));margin:20px 0 12px">단어별 학습 상태</h3><div id="historyWords" class="bar-list"></div><div class="callout">기록은 이 기기의 브라우저 저장소에만 보관됩니다. 다른 기기와 자동 동기화되지 않습니다.</div><button class="btn outline" id="resetProgress" style="margin-top:17px">학습 기록 초기화</button></section></section><div class="footer-note">Mi Español Lab · 개인 학습용 프로토타입 · 외부 서버로 학습 기록을 전송하지 않습니다.</div></main></div>
-<nav class="mobile-nav"><button class="active" data-view="dictionary"><span>⌕</span>단어</button><button data-view="quiz"><span>✳</span>퀴즈</button><button data-view="progress"><span>▥</span>기록</button></nav>
+<nav class="mobile-nav app-tabs"><button class="active" data-view="dictionary"><span>⌂</span>학습</button><button data-view="dictionary" data-scroll="words"><span>▤</span>단어장</button><button data-view="quiz"><span>✎</span>퀴즈</button><button data-view="progress"><span>◷</span>기록</button></nav>
 
 <div class="install-help" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installTitle">
  <div class="install-card"><h2 id="installTitle">Mi Español Lab 설치하기</h2><div id="installHelpText"></div><button class="btn" id="closeInstallHelp">확인</button></div>
@@ -239,7 +352,7 @@ function renderConjugation(w,f){const t=currentTense,arr=f[t],labels=t==="impera
 function examplesHTML(w){return `<div class="section-head"><div><h3>실제 문장에서 쓰기</h3><p>예문을 소리 내어 읽고 의미와 문법을 연결해 보세요.</p></div></div><div class="example-list">${w.examples.map(([es,ko,why])=>`<div class="example"><div class="example-top"><div class="es">${es}</div><button class="speak" data-speak="${esc(es)}" title="스페인어 발음 듣기">▶</button></div><div class="ko">${ko}</div><div class="why">${why}</div></div>`).join("")}</div><div class="section-head" style="margin-top:20px"><div><h3>자주 쓰는 결합 표현</h3><p>전치사·문장 구조와 함께 익혀요.</p></div></div><div class="expression">${w.extra.map(([a,b])=>`<div><strong>${a}</strong><p>${b}</p></div>`).join("")}</div><div class="mistake"><strong>주의할 점</strong><br>${w.mistakes.map(x=>"• "+x).join("<br>")}</div>`}
 function practiceHTML(w){return `<div class="quiz-launch"><div><strong>${w.lemma} 집중 퀴즈</strong><p>활용형과 문장 속 쓰임을 점검합니다.</p></div><button class="btn" id="wordQuizStart">5문제 풀기</button></div><div class="note">동사는 활용형을, 그 외 품사는 단어 뜻과 품사별 문법을 점검합니다.</div>`}
 function speak(text){if(!("speechSynthesis"in window)){alert("이 브라우저에서는 음성 재생을 지원하지 않습니다.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="es-ES";u.rate=.88;speechSynthesis.speak(u)}
-function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v));document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));document.getElementById("pageTitle").textContent={dictionary:"단어를 깊이 이해하는 시간",quiz:"단어와 문장으로 확인하는 학습",progress:"나의 스페인어 학습 기록"}[v];if(v==="progress")renderHistory();if(v==="quiz")document.getElementById("quizWord").value=currentWord;scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function showView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v));document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));document.getElementById("pageTitle").textContent={dictionary:"단어를 깊이 이해하는 시간",quiz:"단어와 문장으로 확인하는 학습",progress:"나의 스페인어 학습 기록"}[v];if(v==="progress")renderHistory();if(v==="quiz")document.getElementById("quizWord").value=currentWord;scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{showView(b.dataset.view);if(b.dataset.scroll==="words"){setTimeout(()=>document.querySelector(".word-panel")?.scrollIntoView({behavior:"smooth",block:"start"}),80)}});
 function fillQuizWords(){document.getElementById("quizWord").innerHTML=words.map(w=>`<option value="${w.id}">${w.lemma} — ${w.meaning}</option>`).join("");document.getElementById("quizWord").value=currentWord}
 function buildQuestions(w,t,mode){if(w.kind!=="verb"){const peers=words.filter(x=>x.kind===w.kind&&x.id!==w.id),qs=[];for(let i=0;i<5;i++){if(mode==="input"){qs.push({type:"input",question:"다음 단어의 한국어 뜻을 입력하세요.",sub:w.lemma,answer:w.meaning,explain:`${w.lemma}는 '${w.meaning}'라는 뜻입니다.`});continue;}const ex=w.examples[i%w.examples.length];const distractors=peers.slice((i*3)%Math.max(1,peers.length-2),(i*3)%Math.max(1,peers.length-2)+3).map(x=>x.meaning);let choices=[w.meaning,...distractors].filter((v,j,a)=>a.indexOf(v)===j).slice(0,4);while(choices.length<4)choices.push(["시간, 날씨","가다, 이동하다","좋은, 훌륭한"][choices.length-1]||"사람, 개인");qs.push({type:"meaning",question:"다음 단어의 뜻으로 가장 알맞은 것은?",sub:w.lemma,answer:w.meaning,choices:choices.sort(()=>Math.random()-.5),explain:`${w.lemma}는 '${w.meaning}'라는 뜻입니다. 예문: ${ex[0]} — ${ex[1]}`})}return qs}const f=forms(w),allowed=t==="all"?["present","indefinido","imperfect","future","subjunctive","imperative","negativeImperative"]:[t],qs=[];for(let i=0;i<4;i++){const ten=allowed[i%allowed.length],imper=ten==="imperative"||ten==="negativeImperative",pi=imper?i%5:(i*2+Math.floor(Math.random()*6))%6,answer=f[ten][pi],label=imper?["tú","usted","nosotros/as","vosotros/as","ustedes"][pi]:people[pi],name=({present:"현재 직설법",indefinido:"단순과거",imperfect:"불완료과거",future:"미래형",subjunctive:"현재 접속법",imperative:"긍정 명령형",negativeImperative:"부정 명령형"})[ten]||tenseInfo[ten][0],type=mode==="choice"?"choice":mode==="input"?"input":i%2===0?"choice":"input";qs.push({type,tense:ten,pi,answer,question:`${label}에 해당하는 ${name} 형태는?`,sub:`동사: ${w.lemma} (${w.meaning})`,explain:`${label}의 ${name} 형태는 ${answer}입니다.`})}const ex=w.examples[Math.floor(Math.random()*w.examples.length)];qs.push({type:"meaning",question:"다음 스페인어 문장의 뜻으로 가장 알맞은 것은?",sub:ex[0],answer:ex[1],choices:[ex[1],"나는 어제 집에 있었어.","나는 내일 공부할 거야.","나는 스페인어를 좋아해."],explain:ex[2]});return qs}
 function startQuiz(){const w=words.find(x=>x.id===document.getElementById("quizWord").value)||activeWord(),t=document.getElementById("quizTense").value,mode=document.getElementById("quizMode").value;document.getElementById("quizTense").disabled=w.kind!=="verb";quiz={word:w,questions:buildQuestions(w,t,mode),index:0,score:0,answered:false};renderQuizQuestion()}
