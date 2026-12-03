@@ -385,6 +385,29 @@
 .assembly-actions{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
 .assembly-correct-answer{margin-top:8px;color:#23634b}
 @media(max-width:700px){.srs-panel,.weakness-panel{padding:12px}.srs-metrics>div{padding:8px}.srs-metrics strong{font-size:19px}.weakness-row-top{font-size:11px}.weakness-row-top span{font-size:10px}.assembly-card{padding:12px}.assembly-meaning{font-size:15px}.assembly-tile{font-size:13px;padding:8px 10px;min-height:38px}}
+
+/* Slightly shorter mobile bottom navigation; keep comfortable touch targets. */
+@media(max-width:700px){
+  .app{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .mobile-nav.app-tabs{
+    min-height:60px;
+    padding:4px 8px calc(4px + env(safe-area-inset-bottom));
+    gap:2px;
+  }
+  .mobile-nav.app-tabs button{
+    min-height:48px;
+    padding:2px 1px;
+    gap:1px;
+    font-size:10px;
+  }
+  .mobile-nav.app-tabs button span{font-size:17px;line-height:1.1}
+}
+@media(max-width:380px){
+  .mobile-nav.app-tabs{min-height:58px;padding-top:3px;padding-bottom:calc(3px + env(safe-area-inset-bottom))}
+  .mobile-nav.app-tabs button{min-height:46px;font-size:9px}
+  .mobile-nav.app-tabs button span{font-size:16px}
+}
+
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="brand-mark">ñ</div><div><div class="brand-name">Mi Español Lab</div><div class="brand-sub">PERSONAL LANGUAGE LAB</div></div></div><div><div class="nav-label">학습 메뉴</div><nav class="nav"><button class="active" data-view="dictionary"><span class="nav-icon">⌕</span>단어 연구실</button><button data-view="quiz"><span class="nav-icon">✳</span>문장 퀴즈</button><button data-view="progress"><span class="nav-icon">▥</span>내 학습 기록</button><button data-view="review"><span class="nav-icon">↺</span>오답 복습 <span class="nav-count" id="reviewCount">0</span></button></nav></div><div class="sidebar-note"><strong>오늘의 학습 가이드</strong>단어를 고른 뒤 활용표를 보고, 예문을 소리 내어 읽고, 퀴즈로 확인해 보세요.</div><div class="side-footer">ESPAÑOL DE ESPAÑA · A1–A2</div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">YOUR PERSONAL SPANISH WORKSPACE</div><h1 id="pageTitle">단어를 깊이 이해하는 시간</h1></div><div class="top-right"><span class="pill">🇪🇸 스페인 본토식 · vosotros 포함</span>
