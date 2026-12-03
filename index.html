@@ -681,7 +681,7 @@ function buildQuestions(w,t,mode){
  if(w.kind==="verb"&&t==="all"){const groups={};unseen.forEach(q=>{(groups[q.tense]||(groups[q.tense]=[])).push(q);});shuffleItems(Object.keys(groups)).forEach(ten=>{if(selected.length<11)selected.push(shuffleItems(groups[ten])[0]);});}
  const chosen=new Set(selected.map(q=>q.id)),rest=shuffleItems(unseen.filter(q=>!chosen.has(q.id)));
  while(selected.length<11&&rest.length)selected.push(rest.pop());selected=shuffleItems(selected);
- selected.forEach((q,i)=>{if(mode==="assembly"){q.type="assembly";q.question="한국어 뜻에 맞게 스페인어 단어를 올바른 순서로 배열하세요.";q.sub="문장 조립 · 어순과 문장 구조";q.sentence=q.sourceSentence||q.sentence;q.tokens=String(q.sourceSentence||q.sentence||"").match(/\\S+/g)||[];}else{q.type=mode==="input"?"input":(mode==="mixed"&&i%3===2?"input":"choice");if(q.type!=="input")q.choices=shuffleItems([...new Set((q.choices&&q.choices.length?q.choices:getVerbChoices(w,q)))]);}if(!q.question)q.question="문장과 상황을 보고 빈칸에 들어갈 표현을 골라 보세요.";});
+ selected.forEach((q,i)=>{if(mode==="assembly"){q.type="assembly";q.question="한국어 뜻에 맞게 스페인어 단어를 올바른 순서로 배열하세요.";q.sub="문장 조립 · 어순과 문장 구조";q.answer=q.sourceSentence||q.answer;q.sentence=q.sourceSentence||q.sentence;q.tokens=String(q.sourceSentence||q.sentence||"").match(/\S+/g)||[];}else{q.type=mode==="input"?"input":(mode==="mixed"&&i%3===2?"input":"choice");if(q.type!=="input")q.choices=shuffleItems([...new Set((q.choices&&q.choices.length?q.choices:getVerbChoices(w,q)))]);}if(!q.question)q.question="문장과 상황을 보고 빈칸에 들어갈 표현을 골라 보세요.";});
  selected.forEach(q=>seen.add(q.id));state.quizSeen[key]=Array.from(seen).slice(-pool.length);saveState();return selected;
 }
 function expandVerbExamples(){
@@ -852,34 +852,52 @@ function checkAnswer(value){
  if(quiz.answered)return;
  quiz.answered=true;
  const q=quiz.questions[quiz.index],word=words.find(x=>x.id===(q.wordId||quiz.word.id))||quiz.word;
- const normalizeAnswer=x=>String(x).trim().replace(/\\s+/g," ").toLocaleLowerCase("es").normalize("NFC");
+ const normalizeAnswer=x=>String(x).trim().replace(/\s+/g," ").toLocaleLowerCase("es").normalize("NFC");
  const target=q.type==="assembly"?(q.sourceSentence||q.answer):q.answer;
  const ok=normalizeAnswer(value)===normalizeAnswer(target);
- if(ok){quiz.score++;state.correct++;if((state.wrongAnswers||[]).some(x=>x.questionId===q.id))resolveWrongAnswer(q.id);}
- else{recordWrongAnswer(q,word,value);if(quiz.spacedMode){
-  const dueLeft=(state.reviewCards||[]).filter(x=>(x.nextReviewAt||0)<=Date.now()).length;
-  document.getElementById("quizArea").innerHTML='<div class="quizbox result"><div class="eyebrow">SPACED REVIEW COMPLETED</div><div class="score">'+quiz.score+'/'+quiz.questions.length+'</div><h3>오늘의 간격 반복 복습을 마쳤어요.</h3><p>정답을 맞힌 카드는 다음 복습일이 연장되고, 틀린 카드는 내일 다시 복습하도록 조정했어요. 오늘 남은 복습은 '+dueLeft+'개입니다.</p><button class="btn" id="retryQuiz">남은 복습 확인</button> <button class="btn light" id="toReview">오답·복습 일정</button></div>';
-  document.getElementById("retryQuiz").onclick=()=>showView("review");document.getElementById("toReview").onclick=()=>showView("review");
- }else if(quiz.reviewMode){const item=state.wrongAnswers.find(x=>x.questionId===q.id);if(item)item.reviewAttempts=(item.reviewAttempts||0)+1;}}
- scheduleReviewCard(q,word,ok);recordGrammarResult(q,ok);
- state.attempts++;state.history[word.id]=(state.history[word.id]||0)+1;saveState();
- if(q.type==="choice")document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=true;if(b.dataset.answer===q.answer)b.classList.add("correct");else if(b.dataset.answer===value)b.classList.add("wrong")});
- else if(q.type==="input"){const input=document.getElementById("typedAnswer");if(input)input.disabled=true;}
- else if(q.type==="assembly"){document.querySelectorAll("[data-assembly-token],[data-assembly-remove]").forEach(b=>b.disabled=true);const check=document.getElementById("assemblyCheck");if(check)check.disabled=true;const clear=document.getElementById("assemblyClear");if(clear)clear.disabled=true;}
- document.getElementById("feedbackArea").innerHTML='<div class="feedback">'+(ok?'✓ 정답입니다.':'✕ 정답은 <strong>'+esc(q.answer)+'</strong>입니다.')+' '+(q.explain||"")+(quiz.reviewMode&&ok?'<p>오답 목록에서 이 문제가 제거됐어요.</p>':'')+(q.type==="assembly"&&!ok?'<p class="assembly-correct-answer">올바른 문장: <strong>'+esc(q.answer)+'</strong></p>':'')+'</div>';
+ if(ok){
+  quiz.score++;state.correct++;
+  if((state.wrongAnswers||[]).some(x=>x.questionId===q.id))resolveWrongAnswer(q.id);
+ }else{
+  recordWrongAnswer(q,word,value);
+  if(quiz.reviewMode){const item=state.wrongAnswers.find(x=>x.questionId===q.id);if(item)item.reviewAttempts=(item.reviewAttempts||0)+1;}
+ }
+ scheduleReviewCard(q,word,ok);
+ recordGrammarResult(q,ok);
+ state.attempts++;state.history[word.id]=(state.history[word.id]||0)+1;
+ saveState();
+ if(q.type==="choice"){
+  document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=true;if(b.dataset.answer===target)b.classList.add("correct");else if(b.dataset.answer===value)b.classList.add("wrong");});
+ }else if(q.type==="input"){
+  const input=document.getElementById("typedAnswer");if(input)input.disabled=true;
+ }else if(q.type==="assembly"){
+  document.querySelectorAll("[data-assembly-token],[data-assembly-remove]").forEach(b=>b.disabled=true);
+  const check=document.getElementById("assemblyCheck");if(check)check.disabled=true;
+  const clear=document.getElementById("assemblyClear");if(clear)clear.disabled=true;
+ }
+ const answerText=q.type==="assembly"?target:q.answer;
+ const feedback=document.getElementById("feedbackArea");
+ feedback.innerHTML='<div class="feedback">'+(ok?'✓ 정답입니다.':'✕ 정답은 <strong>'+esc(answerText)+'</strong>입니다.')+' '+(q.explain||"")+
+  (quiz.reviewMode&&ok?'<p>오답 목록에서 이 문제가 제거됐어요.</p>':'')+
+  (q.type==="assembly"&&!ok?'<p class="assembly-correct-answer">올바른 문장: <strong>'+esc(target)+'</strong></p>':'')+'</div>';
  document.getElementById("nextQuestion").disabled=false;
- document.getElementById("nextQuestion").onclick=()=>{quiz.index++;quiz.answered=false;renderQuizQuestion()};
+ document.getElementById("nextQuestion").onclick=()=>{quiz.index++;quiz.answered=false;renderQuizQuestion();};
 }
 function finishQuiz(){
  const p=quiz.questions.length?Math.round(quiz.score/quiz.questions.length*100):0;
- if(quiz.reviewMode){
+ if(quiz.spacedMode){
+  const dueLeft=(state.reviewCards||[]).filter(x=>(x.nextReviewAt||0)<=Date.now()).length;
+  document.getElementById("quizArea").innerHTML='<div class="quizbox result"><div class="eyebrow">SPACED REVIEW COMPLETED</div><div class="score">'+quiz.score+'/'+quiz.questions.length+'</div><h3>오늘의 간격 반복 복습을 마쳤어요.</h3><p>정답을 맞힌 카드는 다음 복습일이 연장되고, 틀린 카드는 내일 다시 복습하도록 조정했어요. 오늘 남은 복습은 '+dueLeft+'개입니다.</p><button class="btn" id="retryQuiz">남은 복습 확인</button> <button class="btn light" id="toReview">오답·복습 일정</button></div>';
+  document.getElementById("retryQuiz").onclick=()=>showView("review");
+  document.getElementById("toReview").onclick=()=>showView("review");
+ }else if(quiz.reviewMode){
   document.getElementById("quizArea").innerHTML='<div class="quizbox result"><div class="eyebrow">REVIEW COMPLETED</div><div class="score">'+quiz.score+'/'+quiz.questions.length+'</div><h3>'+(quiz.score===quiz.questions.length?'오답을 모두 잘 복습했어요!':'복습을 마쳤어요.')+'</h3><p>맞힌 문제는 오답 목록에서 제거했고, 다시 틀린 문제는 남겨 두었어요. 현재 남은 오답은 '+(state.wrongAnswers||[]).length+'개입니다.</p><button class="btn" id="retryQuiz">남은 오답 다시 풀기</button> <button class="btn light" id="toReview">오답 목록 보기</button></div>';
   document.getElementById("retryQuiz").onclick=()=>startReviewQuiz();
   document.getElementById("toReview").onclick=()=>showView("review");
  }else{
-  document.getElementById("quizArea").innerHTML='<div class="quizbox result"><div class="eyebrow">QUIZ COMPLETED</div><div class="score">'+quiz.score+'/'+quiz.questions.length+'</div><h3>'+(p>=80?'훌륭해요!':'좋은 연습이었어요.')+'</h3><p>'+esc(quiz.word.lemma)+' 학습을 마쳤습니다. 틀린 문제는 오답 복습에 자동으로 저장했어요.</p><button class="btn" id="retryQuiz">다시 풀기</button> <button class="btn light" id="toWord">단어 연구실로</button></div>';
+  document.getElementById("quizArea").innerHTML='<div class="quizbox result"><div class="eyebrow">QUIZ COMPLETED</div><div class="score">'+quiz.score+'/'+quiz.questions.length+'</div><h3>'+(p>=80?'훌륭해요!':'좋은 연습이었어요.')+'</h3><p>'+esc(quiz.word.lemma)+' 학습을 마쳤습니다. 틀린 문제는 오답 복습에 자동으로 저장하고, 다음 복습일도 예약했어요.</p><button class="btn" id="retryQuiz">다시 풀기</button> <button class="btn light" id="toWord">단어 연구실로</button></div>';
   document.getElementById("retryQuiz").onclick=startQuiz;
-  document.getElementById("toWord").onclick=()=>{selectWord(quiz.word.id);showView("dictionary")};
+  document.getElementById("toWord").onclick=()=>{selectWord(quiz.word.id);showView("dictionary");};
  }
 }
 function renderHistory(){document.getElementById("historyStats").innerHTML=[["학습 완료",state.mastered.length+" / "+words.length],["누적 정답",state.correct+"개"],["퀴즈 응답",state.attempts+"개"]].map(([a,b])=>`<div class="stat"><div class="stat-label">${a}</div><div class="stat-value">${b}</div></div>`).join("");document.getElementById("historyWords").innerHTML=words.map(w=>{const n=state.history[w.id]||0;return `<div class="bar-row"><div><strong>${w.lemma}</strong></div><div class="bar"><span style="width:${Math.min(n*12,100)}%"></span></div><div>${n}회</div></div>`}).join("");renderGrammarWeakness()}
