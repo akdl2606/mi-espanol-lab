@@ -529,11 +529,12 @@ function makeBlankQuestion(id,source,answer,translation,situation,sub,explain,ch
   gloss:quizWordGloss(source,answer),explain:translation+" "+explain,choices:choices||null};
 }
 function generateVerbCandidates(w,filter){
- const f=forms(w),ctxs=QCTX[w.id]||[],ko=QKO[w.id];if(!f||!ctxs.length||!ko)return [];
+ const f=forms(w),ctxs=QCTX[w.id]||[],ko=QKO[w.id];if(!f)return [];
  if(w.id==="gustar"){
   const xs=[["Me gusta el café.","gusta","나는 커피를 좋아해.","단수 명사는 gusta와 결합합니다."],["Me gustan los libros.","gustan","나는 책들을 좋아해.","복수 명사는 gustan과 결합합니다."],["¿Te gusta bailar?","gusta","너는 춤추는 것을 좋아하니?","동사원형은 gusta와 결합합니다."],["A Ana le gusta la música.","gusta","아나는 음악을 좋아해.","간접목적격 대명사와 단수 명사"],["A mis amigos les gustan las películas.","gustan","내 친구들은 영화를 좋아해.","복수 명사와 간접목적격 대명사"],["No nos gusta el frío.","gusta","우리는 추위를 좋아하지 않아.","부정문에서도 대상의 수에 맞춥니다."]];
   return xs.map((x,i)=>makeBlankQuestion(w.id+"|g|"+i,x[0],x[1],x[2],x[3],"gustar · 주어와 수 일치",x[4],["gusta","gustan","gusto","gustas"])).filter(Boolean);
  }
+ if(!ctxs.length||!ko)return [];
  let tenses=filter==="all"?QTENSES:[filter];if(["ser","poder","querer","deber","necesitar"].includes(w.id))tenses=tenses.filter(t=>t!=="imperative"&&t!=="negativeImperative");
  if(["ser","poder","querer","deber","necesitar"].includes(w.id))tenses=tenses.filter(t=>t!=="imperative"&&t!=="negativeImperative");
  const out=[];
