@@ -423,7 +423,7 @@ const QCTX={
  ir:[["al trabajo","직장으로"],["al cine","영화관으로"],["a casa","집으로"],["a Madrid","마드리드로"],["con mis amigos","친구들과"]],
  ser:[["estudiante","학생"],["profesor","교사"],["de Corea","한국 출신"],["una persona amable","친절한 사람"]],
  estar:[["en casa","집에"],["en la oficina","사무실에"],["en Madrid","마드리드에"],["aquí","여기에"]],
- tener:[["tiempo","시간이"],["una pregunta","질문이"],["un perro","개를"],["un coche","자동차를"]],
+ tener:[["un perro","개를"],["un coche","자동차를"],["un libro","책을"],["una casa","집을"],["mucho dinero","돈을 많이"]],
  hacer:[["ejercicio","운동을"],["la comida","요리를"],["los deberes","숙제를"],["una foto","사진을"],["una pregunta","질문을"]],
  hablar:[["español","스페인어로"],["con Ana","아나와"],["de música","음악에 관해"],["por teléfono","전화로"]],
  comer:[["fruta","과일을"],["una manzana","사과를"],["en casa","집에서"],["con mi familia","가족과"]],
@@ -440,7 +440,7 @@ const QCTX={
  salir:[["de casa","집에서"],["del trabajo","직장에서"],["con mis amigos","친구들과"],["de la oficina","사무실에서"]],
  dar:[["un regalo a Ana","아나에게 선물을"],["las gracias","감사를"],["una respuesta","대답을"],["un libro a mi madre","어머니께 책을"]],
  ver:[["una película","영화를"],["la televisión","텔레비전을"],["a mis amigos","친구들을"],["el mar","바다를"]],
- "oír":[["un ruido","소음을"],["música","음악을"],["tu voz","네 목소리를"],["las noticias","뉴스를"]],
+ "oír":[["un ruido","소음이"],["música","음악이"],["tu voz","네 목소리가"],["las noticias","뉴스가"]],
  escuchar:[["música","음악을"],["la radio","라디오를"],["a mi profesor","선생님 말씀을"],["un pódcast","팟캐스트를"]],
  leer:[["un libro","책을"],["el periódico","신문을"],["un mensaje","메시지를"],["una novela","소설을"]],
  escribir:[["un mensaje","메시지를"],["un correo","이메일을"],["a mi amigo","친구에게"],["una carta","편지를"]],
@@ -455,9 +455,9 @@ const QCTX={
  dormir:[["ocho horas","여덟 시간"],["bien","잘"],["poco","조금"],["en casa","집에서"]],
  pedir:[["un café","커피를"],["la cuenta","계산서를"],["ayuda","도움을"],["agua","물을"]],
  jugar:[["al fútbol","축구를"],["al tenis","테니스를"],["con mis amigos","친구들과"],["a un juego","게임을"]],
- empezar:[["a estudiar","공부하기를"],["a trabajar","일하기를"],["la clase","수업을"],["un curso","강좌를"]],
+ empezar:[["a estudiar","공부를"],["a trabajar","일을"],["la clase","수업을"],["un curso","강좌를"]],
  pensar:[["en ti","너를"],["en el futuro","미래를"],["que sí","그렇다고"],["en una solución","해결책을"]],
- volver:[["a casa","집으로"],["a Madrid","마드리드로"],["a llamar","다시 전화하기를"],["del trabajo","직장에서"]],
+ volver:[["a casa","집으로"],["a Madrid","마드리드로"],["a la escuela","학교로"],["del trabajo","직장에서"]],
  encontrar:[["mis llaves","내 열쇠를"],["un restaurante","식당을"],["a un amigo","친구를"],["una solución","해결책을"]]
 };
 const QKO={
@@ -469,7 +469,7 @@ const QKO={
  hablar:["말해","말해 왔어","말했어","말하곤 했어","이미 말했었어","말할 거야","말할 텐데","말하기를 바라","말한다면","말해","말하지 마"],
  comer:["먹어","먹어 왔어","먹었어","먹곤 했어","이미 먹었었어","먹을 거야","먹을 텐데","먹기를 바라","먹는다면","먹어","먹지 마"],
  vivir:["살아","살아 왔어","살았어","살곤 했어","살았었어","살 거야","살 텐데","살기를 바라","산다면","살아","살지 마"],
- poder:["할 수 있어","할 수 있었어","할 수 있었어","할 수 있곤 했어","할 수 있었어","할 수 있을 거야","할 수 있을 텐데","할 수 있기를 바라","할 수 있다면","할 수 있어","할 수 없다고 하지 마"],
+ poder:["있어","있었어","있었어","있곤 했어","있었어","있을 거야","있을 텐데","있기를 바라","있다면","가능해","할 수 없다고 하지 마"],
  querer:["하고 싶어","하고 싶었어","원했어","원하곤 했어","원했었어","원할 거야","원할 텐데","원하기를 바라","원한다면","원해","원하지 마"],
  deber:["해야 해","해야 했어","해야 했어","해야 하곤 했어","해야 했었어","해야 할 거야","해야 할 텐데","해야 하기를 바라","해야 한다면","해야 해","그럴 필요는 없어"],
  necesitar:["필요해","필요했어","필요했어","필요하곤 했어","필요했었어","필요할 거야","필요할 텐데","필요하기를 바라","필요하다면","필요해","필요하지 마"],
@@ -495,7 +495,7 @@ const QKO={
  cerrar:["닫아","닫아 왔어","닫았어","닫곤 했어","이미 닫았었어","닫을 거야","닫을 텐데","닫기를 바라","닫는다면","닫아","닫지 마"],
  dormir:["자","자 왔어","잤어","자곤 했어","이미 잤었어","잘 거야","잘 텐데","자기를 바라","잔다면","자","자지 마"],
  pedir:["요청해","요청해 왔어","요청했어","요청하곤 했어","이미 요청했었어","요청할 거야","요청할 텐데","요청하기를 바라","요청한다면","요청해","요청하지 마"],
- jugar:["놀아","놀아 왔어","놀았어","놀곤 했어","이미 놀았었어","놀 거야","놀 텐데","놀기를 바라","논다면","놀아","놀지 마"],
+ jugar:["해","해 왔어","했어","하곤 했어","이미 했었어","할 거야","할 텐데","하기를 바라","한다면","해","하지 마"],
  empezar:["시작해","시작해 왔어","시작했어","시작하곤 했어","이미 시작했었어","시작할 거야","시작할 텐데","시작하기를 바라","시작한다면","시작해","시작하지 마"],
  pensar:["생각해","생각해 왔어","생각했어","생각하곤 했어","이미 생각했었어","생각할 거야","생각할 텐데","생각하기를 바라","생각한다면","생각해","생각하지 마"],
  volver:["돌아와","돌아와 왔어","돌아왔어","돌아오곤 했어","이미 돌아왔었어","돌아올 거야","돌아올 텐데","돌아오기를 바라","돌아온다면","돌아와","돌아오지 마"],
@@ -505,6 +505,7 @@ const QPEOPLE=[["yo","나는","내가"],["tú","너는","네가"],["él","그는
 const QTENSES=["present","perfect","indefinido","imperfect","pluperfect","future","conditional","subjunctive","imperfectSubj","imperative","negativeImperative"];
 const QTIP={present:"현재 직설법은 현재의 사실과 반복되는 습관을 표현합니다.",perfect:"현재완료는 haber 현재형과 과거분사를 결합해 현재와 연결된 과거를 표현합니다.",indefinido:"단순과거는 과거의 특정 시점에 완료된 사건을 표현합니다.",imperfect:"불완료과거는 과거의 습관·배경·반복을 묘사합니다.",pluperfect:"과거완료는 과거의 기준 시점보다 먼저 완료된 행동을 표현합니다.",future:"미래형은 앞으로 일어날 행동이나 예측을 표현합니다.",conditional:"조건법은 가정이나 조건에 따라 일어날 행동을 표현합니다.",subjunctive:"현재 접속법은 희망·감정·의심·필요 등을 나타내는 종속절에 사용합니다.",imperfectSubj:"불완료 접속법은 과거의 바람이나 현재 사실과 다른 가정을 표현합니다.",imperative:"긍정 명령형은 상대에게 행동을 해 달라고 요청합니다.",negativeImperative:"부정 명령형은 상대에게 행동을 하지 말라고 요청합니다."};
 
+function quizKoJoin(w,tail,predicate){return (w.id==="ser"||w.id==="deber")?tail+predicate:tail+" "+predicate;}
 function makeBlankQuestion(id,source,answer,translation,situation,sub,explain,choices){
  const idx=source.indexOf(answer);if(idx<0||!translation)return null;
  return {id,cloze:true,sourceSentence:source,sentence:source.slice(0,idx)+"_____"+source.slice(idx+answer.length),answer,translation,situation,sub,gloss:quizWordGloss(source,answer),explain:translation+" "+explain,choices:choices||null};
@@ -524,17 +525,17 @@ function generateVerbCandidates(w,filter){
   if(ten==="imperative"||ten==="negativeImperative")indexes=[0];
   ctxs.forEach((ctx,ci)=>indexes.forEach(pi=>{
    const form=formsFor[pi];if(!form)return;const p=QPEOPLE[pi];let source="",translation="",situation="";
-   if(ten==="present"){source="Normalmente, "+p[0]+" "+form+" "+ctx[0]+".";translation="보통 "+p[1]+" "+ctx[1]+" "+ko[0]+".";situation="평소 반복하는 일상이나 습관을 설명하는 상황";}
-   if(ten==="perfect"){source="Esta semana, "+p[0]+" "+form+" "+ctx[0]+".";translation="이번 주에 "+p[1]+" "+ctx[1]+" "+ko[1]+".";situation="이번 주에 한 일이나 최근 경험을 이야기하는 상황";}
-   if(ten==="indefinido"){source="Ayer, "+p[0]+" "+form+" "+ctx[0]+".";translation="어제 "+p[1]+" "+ctx[1]+" "+ko[2]+".";situation="어제 끝난 일을 이야기하는 상황";}
-   if(ten==="imperfect"){source="Antes, "+p[0]+" "+form+" "+ctx[0]+" todos los días.";translation="예전에는 "+p[1]+" 매일 "+ctx[1]+" "+ko[3]+".";situation="과거에 반복되던 습관을 회상하는 상황";}
-   if(ten==="pluperfect"){source="Cuando llegó Ana, "+p[0]+" ya "+form+" "+ctx[0]+".";translation="아나가 도착했을 때 "+p[1]+" 이미 "+ctx[1]+" "+ko[4]+".";situation="과거의 다른 사건보다 먼저 완료된 일을 설명하는 상황";}
-   if(ten==="future"){source="Mañana, "+p[0]+" "+form+" "+ctx[0]+".";translation="내일 "+p[1]+" "+ctx[1]+" "+ko[5]+".";situation="내일의 계획이나 미래의 일을 말하는 상황";}
-   if(ten==="conditional"){source="Con más tiempo, "+p[0]+" "+form+" "+ctx[0]+".";translation="시간이 더 있다면 "+p[1]+" "+ctx[1]+" "+ko[6]+".";situation="시간이나 조건이 달라졌을 때를 가정하는 상황";}
-   if(ten==="subjunctive"){source="Espero que "+p[0]+" "+form+" "+ctx[0]+".";translation="나는 "+p[2]+" "+ctx[1]+" "+ko[7]+".";situation="상대방의 행동에 대한 희망이나 바람을 말하는 상황";}
-   if(ten==="imperfectSubj"){source="Si "+p[0]+" "+form+" "+ctx[0]+", sería genial.";translation="만약 "+p[2]+" "+ctx[1]+" "+ko[8]+", 정말 좋을 텐데.";situation="현재 사실과 다른 가정이나 가능성을 상상하는 상황";}
-   if(ten==="imperative"){source="¡Por favor, "+form+" "+ctx[0]+"!";translation="부탁이니 "+ctx[1]+" "+ko[9]+".";situation="상대방에게 정중하게 행동을 부탁하는 상황";}
-   if(ten==="negativeImperative"){source="¡Por favor, "+form+" "+ctx[0]+"!";translation="부탁이니 "+ctx[1]+" "+ko[10]+".";situation="상대방에게 어떤 행동을 하지 말라고 부탁하는 상황";}
+   if(ten==="present"){source="Normalmente, "+p[0]+" "+form+" "+ctx[0]+".";translation="보통 "+p[1]+" "+quizKoJoin(w,ctx[1],ko[0])+".";situation="평소 반복하는 일상이나 습관을 설명하는 상황";}
+   if(ten==="perfect"){source="Esta semana, "+p[0]+" "+form+" "+ctx[0]+".";translation="이번 주에 "+p[1]+" "+quizKoJoin(w,ctx[1],ko[1])+".";situation="이번 주에 한 일이나 최근 경험을 이야기하는 상황";}
+   if(ten==="indefinido"){source="Ayer, "+p[0]+" "+form+" "+ctx[0]+".";translation="어제 "+p[1]+" "+quizKoJoin(w,ctx[1],ko[2])+".";situation="어제 끝난 일을 이야기하는 상황";}
+   if(ten==="imperfect"){source="Antes, "+p[0]+" "+form+" "+ctx[0]+" todos los días.";translation="예전에는 "+p[1]+" 매일 "+quizKoJoin(w,ctx[1],ko[3])+".";situation="과거에 반복되던 습관을 회상하는 상황";}
+   if(ten==="pluperfect"){source="Cuando llegó Ana, "+p[0]+" ya "+form+" "+ctx[0]+".";translation="아나가 도착했을 때 "+p[1]+" 이미 "+quizKoJoin(w,ctx[1],ko[4])+".";situation="과거의 다른 사건보다 먼저 완료된 일을 설명하는 상황";}
+   if(ten==="future"){source="Mañana, "+p[0]+" "+form+" "+ctx[0]+".";translation="내일 "+p[1]+" "+quizKoJoin(w,ctx[1],ko[5])+".";situation="내일의 계획이나 미래의 일을 말하는 상황";}
+   if(ten==="conditional"){source="Con más tiempo, "+p[0]+" "+form+" "+ctx[0]+".";translation="시간이 더 있다면 "+p[1]+" "+quizKoJoin(w,ctx[1],ko[6])+".";situation="시간이나 조건이 달라졌을 때를 가정하는 상황";}
+   if(ten==="subjunctive"){source="Espero que "+p[0]+" "+form+" "+ctx[0]+".";translation="나는 "+p[2]+" "+quizKoJoin(w,ctx[1],ko[7])+".";situation="상대방의 행동에 대한 희망이나 바람을 말하는 상황";}
+   if(ten==="imperfectSubj"){source="Si "+p[0]+" "+form+" "+ctx[0]+", sería genial.";translation="만약 "+p[2]+" "+quizKoJoin(w,ctx[1],ko[8])+", 정말 좋을 텐데.";situation="현재 사실과 다른 가정이나 가능성을 상상하는 상황";}
+   if(ten==="imperative"){source="¡Por favor, "+form+" "+ctx[0]+"!";translation="부탁이니 "+quizKoJoin(w,ctx[1],ko[9])+".";situation="상대방에게 정중하게 행동을 부탁하는 상황";}
+   if(ten==="negativeImperative"){source="¡Por favor, "+form+" "+ctx[0]+"!";translation="부탁이니 "+quizKoJoin(w,ctx[1],ko[10])+".";situation="상대방에게 어떤 행동을 하지 말라고 부탁하는 상황";}
    const label=tenseInfo[ten]?tenseInfo[ten][0]:"문법 연습";
    const q=makeBlankQuestion(w.id+"|"+ten+"|"+ci+"|"+pi,source,form,translation,situation,label,QTIP[ten]||"문맥에 맞는 활용을 확인하세요.");
    if(q){q.tense=ten;q.personIndex=pi;out.push(q);}
