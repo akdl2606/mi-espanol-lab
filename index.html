@@ -274,6 +274,36 @@
   .word-item strong{font-size:15px}
 }
 
+
+/* Vertical-only mobile reading layout */
+@media(max-width:700px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden;touch-action:pan-y}
+  .app,.main,.view,.workspace,.word-panel,.detail,.page-panel{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+  .main{padding-left:0;padding-right:0}
+  .view{padding-left:14px;padding-right:14px}
+  .word-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:hidden;overflow-y:visible;max-height:none}
+  .word-item{min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere}
+  .detail-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:visible;white-space:normal}
+  .detail-tabs button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .conj-subtabs{display:flex;flex-wrap:wrap;overflow:visible;white-space:normal}
+  .chip{flex:0 1 auto;white-space:normal}
+  .table-wrap{width:100%;max-width:100%;overflow:visible}
+  table{width:100%;min-width:0!important;table-layout:fixed;font-size:14px}
+  th,td{padding:11px 8px;overflow-wrap:anywhere;word-break:normal}
+  td:first-child{width:43%}
+  .cards-2,.expression{grid-template-columns:minmax(0,1fr)}
+  .example,.mini-card,.callout,.mistake,.note{max-width:100%;overflow-wrap:anywhere}
+  .example .es,.example .ko,.example .why{overflow-wrap:anywhere}
+  .topbar,.top-right{min-width:0;max-width:100%}
+  .topbar{position:relative}
+}
+@media(max-width:380px){
+  .view{padding-left:10px;padding-right:10px}
+  .detail-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat{padding:8px 6px}
+}
+
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="brand-mark">ñ</div><div><div class="brand-name">Mi Español Lab</div><div class="brand-sub">PERSONAL LANGUAGE LAB</div></div></div><div><div class="nav-label">학습 메뉴</div><nav class="nav"><button class="active" data-view="dictionary"><span class="nav-icon">⌕</span>단어 연구실</button><button data-view="quiz"><span class="nav-icon">✳</span>문장 퀴즈</button><button data-view="progress"><span class="nav-icon">▥</span>내 학습 기록</button></nav></div><div class="sidebar-note"><strong>오늘의 학습 가이드</strong>단어를 고른 뒤 활용표를 보고, 예문을 소리 내어 읽고, 퀴즈로 확인해 보세요.</div><div class="side-footer">ESPAÑOL DE ESPAÑA · A1–A2</div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">YOUR PERSONAL SPANISH WORKSPACE</div><h1 id="pageTitle">단어를 깊이 이해하는 시간</h1></div><div class="top-right"><span class="pill">🇪🇸 스페인 본토식 · vosotros 포함</span>
