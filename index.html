@@ -507,7 +507,13 @@ const QTIP={present:"현재 직설법은 현재의 사실과 반복되는 습관
 
 function quizKoJoin(w,tail,predicate){return (w.id==="ser"||w.id==="deber")?tail+predicate:tail+" "+predicate;}
 function makeBlankQuestion(id,source,answer,translation,situation,sub,explain,choices){
+ const escaped=String(answer).replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\function makeBlankQuestion(id,source,answer,translation,situation,sub,explain,choices){
  const idx=source.indexOf(answer);if(idx<0||!translation)return null;
+ return {id,cloze:true,sourceSentence:source,sentence:source.slice(0,idx)+"_____"+source.slice(idx+answer.length),answer,translation,situation,sub,gloss:quizWordGloss(source,answer),explain:translation+" "+explain,choices:choices||null};
+}");
+ const re=new RegExp("(^|[\\\\s¡¿])"+escaped+"(?=[\\\\s.,!?;:])","i");
+ const match=source.match(re);if(!match||!translation)return null;
+ const idx=match.index+match[1].length;
  return {id,cloze:true,sourceSentence:source,sentence:source.slice(0,idx)+"_____"+source.slice(idx+answer.length),answer,translation,situation,sub,gloss:quizWordGloss(source,answer),explain:translation+" "+explain,choices:choices||null};
 }
 function generateVerbCandidates(w,filter){
