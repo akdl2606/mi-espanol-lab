@@ -118,6 +118,49 @@
   .word-item small{font-size:11px}
 }
 
+
+/* Mobile overflow and readable layout fix v2 */
+@media(max-width:700px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{font-size:16px;-webkit-text-size-adjust:100%}
+  .app{width:100%;max-width:100%;overflow-x:clip;display:block}
+  .main{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding-left:12px;padding-right:12px}
+  .topbar{width:100%;min-width:0;flex-wrap:wrap;align-items:center;row-gap:9px}
+  .topbar>div:first-child{flex:1 1 100%;min-width:0}
+  .top-right{width:100%;justify-content:flex-start;flex-wrap:wrap;min-width:0}
+  .font-controls{max-width:100%;flex-wrap:nowrap}
+  .install-btn{white-space:nowrap}
+  .hero,.stats,.workspace,.word-panel,.detail,.page-panel{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat{min-width:0;overflow-wrap:anywhere}
+  .workspace{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .word-panel{position:static}
+  .word-list{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:100%;max-height:320px;overflow-y:auto;overflow-x:hidden}
+  .word-item{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden;padding:10px;border:1px solid var(--line)}
+  .word-item strong,.word-item small{display:block;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  .detail{overflow:hidden}
+  .word-head{min-width:0;flex-wrap:wrap}
+  .word-title{min-width:0}
+  .word-title h2{overflow-wrap:anywhere}
+  .head-actions{margin-left:auto}
+  .detail-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}
+  .detail-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .table-wrap{width:100%;max-width:100%;overflow-x:auto}
+  .mobile-nav{height:auto;min-height:58px;box-sizing:border-box;padding:5px 10px calc(5px + env(safe-area-inset-bottom));}
+  .mobile-nav button{min-height:46px}
+  .footer-note{overflow-wrap:anywhere}
+}
+@media(max-width:390px){
+  .main{padding-left:10px;padding-right:10px}
+  .stats{gap:5px}
+  .stat{padding:8px 6px}
+  .stat-label{font-size:10px}
+  .stat-value{font-size:19px}
+  .word-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .word-item{padding:8px}
+  .word-item strong{font-size:14px}
+}
+
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="brand-mark">ñ</div><div><div class="brand-name">Mi Español Lab</div><div class="brand-sub">PERSONAL LANGUAGE LAB</div></div></div><div><div class="nav-label">학습 메뉴</div><nav class="nav"><button class="active" data-view="dictionary"><span class="nav-icon">⌕</span>단어 연구실</button><button data-view="quiz"><span class="nav-icon">✳</span>문장 퀴즈</button><button data-view="progress"><span class="nav-icon">▥</span>내 학습 기록</button></nav></div><div class="sidebar-note"><strong>오늘의 학습 가이드</strong>단어를 고른 뒤 활용표를 보고, 예문을 소리 내어 읽고, 퀴즈로 확인해 보세요.</div><div class="side-footer">ESPAÑOL DE ESPAÑA · A1–A2</div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">YOUR PERSONAL SPANISH WORKSPACE</div><h1 id="pageTitle">단어를 깊이 이해하는 시간</h1></div><div class="top-right"><span class="pill">🇪🇸 스페인 본토식 · vosotros 포함</span>
