@@ -507,26 +507,31 @@ const QTIP={present:"현재 직설법은 현재의 사실과 반복되는 습관
 
 function quizKoJoin(w,tail,predicate){return (w.id==="ser"||w.id==="deber")?tail+predicate:tail+" "+predicate;}
 function makeBlankQuestion(id,source,answer,translation,situation,sub,explain,choices){
- const wanted=String(answer).split(/\s+/).map(x=>x.toLocaleLowerCase("es"));
- const toks=[...source.matchAll(/\S+/g)];
- let start=-1,end=-1;
- const clean=x=>x.toLocaleLowerCase("es").replace(/^[¿¡("]+|[.,!?;:)"\]]+$/g,"");
- for(let i=0;i<=toks.length-wanted.length;i++){
-  let ok=true;
-  for(let j=0;j<wanted.length;j++){if(clean(toks[i+j][0])!==wanted[j]){ok=false;break;}}
-  if(ok){
-   const first=toks[i][0],last=toks[i+wanted.length-1][0];
-   const leading=first.length-first.replace(/^[¿¡("]+/,"").length;
-   const trailing=last.length-last.replace(/[.,!?;:)"\]]+$/,"").length;
-   start=toks[i].index+leading;
-   end=toks[i+wanted.length-1].index+last.length-trailing;
-   break;
+ let fullSource=source,blankSentence=source,start=-1,end=-1;
+ const marker=source.indexOf("_____");
+ if(marker>=0){
+  fullSource=source.slice(0,marker)+answer+source.slice(marker+5);
+ }else{
+  const wanted=String(answer).split(/\s+/).map(x=>x.toLocaleLowerCase("es"));
+  const toks=[...source.matchAll(/\S+/g)];
+  const clean=x=>x.toLocaleLowerCase("es").replace(/^[¿¡("]+|[.,!?;:)"]+$/g,"");
+  for(let i=0;i<=toks.length-wanted.length;i++){
+   let ok=true;
+   for(let j=0;j<wanted.length;j++){if(clean(toks[i+j][0])!==wanted[j]){ok=false;break;}}
+   if(ok){
+    const first=toks[i][0],last=toks[i+wanted.length-1][0];
+    const leading=first.length-first.replace(/^[¿¡("]+/,"").length;
+    const trailing=last.length-last.replace(/[.,!?;:)"]+$/,"").length;
+    start=toks[i].index+leading;
+    end=toks[i+wanted.length-1].index+last.length-trailing;
+    break;
+   }
   }
+  if(start<0||end<=start)return null;
+  blankSentence=source.slice(0,start)+"_____"+source.slice(end);
  }
- if(start<0||end<=start||!translation)return null;
- return {id:id,cloze:true,sourceSentence:source,sentence:source.slice(0,start)+"_____"
-  +source.slice(end),answer:answer,translation:translation,situation:situation,sub:sub,
-  gloss:quizWordGloss(source,answer),explain:translation+" "+explain,choices:choices||null};
+ if(!translation)return null;
+ return {id:id,cloze:true,sourceSentence:fullSource,sentence:blankSentence,answer:answer,translation:translation,situation:situation,sub:sub,gloss:quizWordGloss(fullSource,answer),explain:translation+" "+explain,choices:choices||null};
 }
 function generateVerbCandidates(w,filter){
  const f=forms(w),ctxs=QCTX[w.id]||[],ko=QKO[w.id];if(!f)return [];
