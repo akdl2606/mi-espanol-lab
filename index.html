@@ -257,10 +257,14 @@
   .input-row{flex-wrap:wrap}
   .input-row input{min-height:48px;font-size:16px}
   .footer-note{font-size:10px;line-height:1.5;padding:0 14px;margin:18px 0}
-  .mobile-nav.app-tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;width:100%;height:auto;min-height:65px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(20,37,31,.97);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -5px 22px rgba(15,35,25,.13)}
-  .mobile-nav.app-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:48px;padding:3px 2px;border:0;border-radius:12px;background:transparent;color:#b9c9bf;font-size:11px;font-weight:650}
-  .mobile-nav.app-tabs button span{font-size:21px;line-height:1.2}
-  .mobile-nav.app-tabs button.active{color:#d8ed9b;background:rgba(216,237,155,.09)}
+  /* Single-row mobile tab bar: five equal-width destinations, no wrapping */
+  .app{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .mobile-nav.app-tabs{position:fixed;z-index:40;left:0;right:0;bottom:0;width:100%;height:auto;min-height:68px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:3px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(20,37,31,.98);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -5px 22px rgba(15,35,25,.13);box-sizing:border-box}
+  .mobile-nav.app-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;width:100%;min-height:54px;padding:4px 1px;border:0;border-radius:11px;background:transparent;color:#b9c9bf;font-size:11px;line-height:1.2;font-weight:650;white-space:nowrap;overflow:hidden}
+  .mobile-nav.app-tabs button span{font-size:19px;line-height:1.15}
+  .mobile-nav.app-tabs button.active{color:#d8ed9b;background:rgba(216,237,155,.1)}
+  .mobile-nav.app-tabs .mobile-review-count{position:absolute;top:3px;margin-left:25px;font-size:9px;font-style:normal;line-height:15px;min-width:15px;height:15px;border-radius:10px;text-align:center;background:#d8ed9b;color:#14251f;font-weight:800}
+  @media(max-width:380px){.mobile-nav.app-tabs{gap:1px;padding-left:5px;padding-right:5px}.mobile-nav.app-tabs button{font-size:10px}.mobile-nav.app-tabs button span{font-size:18px}}
   .install-help{align-items:flex-end;padding:12px}
   .install-card{border-radius:22px 22px 16px 16px;padding:22px}
 }
