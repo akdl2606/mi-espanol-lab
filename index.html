@@ -342,11 +342,11 @@
 .review-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #eef1eb;font-size:12px}
 .review-line span{color:var(--muted)}
 .review-wrong{color:#a64e42}.review-correct{color:#1f6b50}
-.review-translation{background:#f5f8f3;border-radius:9px;padding:10px 12px;margin-top:8px;font-size:13px}
+.review-gloss{font-size:11px;color:#64736a;display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.review-gloss .gloss-word{display:inline-flex;gap:3px}.review-gloss small{font-size:10px;color:#87928a}.review-translation{background:#f5f8f3;border-radius:9px;padding:10px 12px;margin-top:8px;font-size:13px}
 .review-explain{font-size:12px;color:#65736a;line-height:1.55;margin:9px 0 12px}
 .review-empty{border:1px dashed #cfd9cf;border-radius:14px;padding:28px 16px;text-align:center;color:#52655b}
 .review-empty p{font-size:12px;color:var(--muted);margin:6px 0 0}
-.mobile-review-count{font-style:normal;font-size:9px;line-height:16px;min-width:16px;padding:0 4px;border-radius:20px;background:#d8ed9b;color:#14251f}
+.mobile-nav button{position:relative}.mobile-review-count{position:absolute;top:0;right:3px;font-style:normal;font-size:9px;line-height:16px;min-width:16px;padding:0 4px;border-radius:20px;background:#d8ed9b;color:#14251f}
 @media(max-width:700px){.mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;justify-content:stretch;padding-left:3px;padding-right:3px}.mobile-nav button{padding:5px 2px;min-width:0;font-size:calc(9px * var(--font-scale,1))}.review-item{padding:12px}.review-sentence{font-size:16px}}
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="brand-mark">ñ</div><div><div class="brand-name">Mi Español Lab</div><div class="brand-sub">PERSONAL LANGUAGE LAB</div></div></div><div><div class="nav-label">학습 메뉴</div><nav class="nav"><button class="active" data-view="dictionary"><span class="nav-icon">⌕</span>단어 연구실</button><button data-view="quiz"><span class="nav-icon">✳</span>문장 퀴즈</button><button data-view="progress"><span class="nav-icon">▥</span>내 학습 기록</button><button data-view="review"><span class="nav-icon">↺</span>오답 복습 <span class="nav-count" id="reviewCount">0</span></button></nav></div><div class="sidebar-note"><strong>오늘의 학습 가이드</strong>단어를 고른 뒤 활용표를 보고, 예문을 소리 내어 읽고, 퀴즈로 확인해 보세요.</div><div class="side-footer">ESPAÑOL DE ESPAÑA · A1–A2</div></aside>
@@ -710,7 +710,7 @@ function renderReview(){
   '<div class="review-sentence">'+esc(item.sentence||item.sourceSentence||"")+'</div>'+
   '<div class="review-line"><span>내가 입력한 답</span><strong class="review-wrong">'+esc(item.lastWrongAnswer||"응답 없음")+'</strong></div>'+
   '<div class="review-line"><span>정답</span><strong class="review-correct">'+esc(item.answer)+'</strong></div>'+
-  '<div class="review-translation">'+esc(item.translation||"한국어 해석 없음")+'</div>'+
+  '<div class="review-gloss">'+(item.gloss||"") +'</div><div class="review-translation">'+esc(item.translation||"한국어 해석 없음")+'</div>'+
   '<div class="review-explain">'+esc(item.explain||"활용표에서 해당 표현을 다시 확인해 보세요.")+'</div>'+
   '<button class="btn light" data-review-one="'+esc(item.questionId)+'">이 문제 다시 풀기 →</button></article>'
  ).join(""):'<div class="review-empty"><strong>아직 저장된 오답이 없어요.</strong><p>문장 퀴즈를 풀다가 틀린 문제는 여기에 자동으로 모입니다.</p></div>';
@@ -729,7 +729,7 @@ function checkAnswer(value){
  quiz.answered=true;
  const q=quiz.questions[quiz.index],word=words.find(x=>x.id===(q.wordId||quiz.word.id))||quiz.word;
  const ok=String(value).toLowerCase().normalize("NFC")===String(q.answer).toLowerCase().normalize("NFC");
- if(ok){quiz.score++;state.correct++;if(quiz.reviewMode)resolveWrongAnswer(q.id);}
+ if(ok){quiz.score++;state.correct++;if((state.wrongAnswers||[]).some(x=>x.questionId===q.id))resolveWrongAnswer(q.id);}
  else{recordWrongAnswer(q,word,value);if(quiz.reviewMode){const item=state.wrongAnswers.find(x=>x.questionId===q.id);if(item)item.reviewAttempts=(item.reviewAttempts||0)+1;}}
  state.attempts++;state.history[word.id]=(state.history[word.id]||0)+1;saveState();
  if(q.type!=="input")document.querySelectorAll("[data-answer]").forEach(b=>{b.disabled=true;if(b.dataset.answer===q.answer)b.classList.add("correct");else if(b.dataset.answer===value)b.classList.add("wrong")});
