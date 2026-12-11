@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Mi Español Lab — 스페인어 단어 연구실",
+  "name": "Mi Español Lab — 스페인어 작문 연구실",
   "short_name": "Mi Español Lab",
-  "description": "스페인 본토식 스페인어 A1 기초 어휘 100개, 동사 활용, 문법, 예문, 퀴즈를 공부하는 개인 학습 앱",
+  "description": "스페인 본토식 초급 어휘로 스페인어 문장을 직접 쓰고 관계절 표현을 단계적으로 익히는 작문 중심 학습 앱",
   "lang": "ko-KR",
   "start_url": "./index.html",
   "scope": "./",
