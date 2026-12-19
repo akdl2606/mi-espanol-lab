@@ -701,7 +701,7 @@ function generateNonVerbCandidates(w){
  const out=[];
  if(w.category==="명사"){
   const fem=(w.pos||"").includes("여성"),art=w.id==="agua"?"el":(fem?"la":"el"),ind=w.id==="agua"?"un":(fem?"una":"un"),pl=fem?"las":"los";
-  const plural=w.lemma.endsWith("z")?w.lemma.slice(0,-1)+"ces":(/[aeiouáéíóú]$/i.test(w.lemma)?w.lemma+"s":w.lemma+"es");
+  const plural=w.lemma.endsWith("z")?w.lemma.slice(0,-1)+"ces":(/[íó]n$/i.test(w.lemma)?w.lemma.replace("í","i").replace("ó","o")+"es":(/[aeiouáéíóú]$/i.test(w.lemma)?w.lemma+"s":w.lemma+"es"));
   [[art+" "+w.lemma+" está aquí.",art,"그 "+w.meaning+"이/가 여기에 있어.","정관사는 명사의 성에 맞춰 선택합니다."],["Necesito "+ind+" "+w.lemma+".",ind,w.meaning+"이/가 필요해.","부정관사 un/una는 명사의 성에 맞춰 선택합니다."],[pl+" "+plural+" son importantes.",pl,"그 "+w.meaning+"들은 중요해.","복수 명사에는 los 또는 las를 사용합니다."],["Veo "+pl+" "+plural+".",pl,"나는 그 "+w.meaning+"들을 봐.","명사의 성과 수에 맞는 정관사를 선택합니다."],["Busco "+ind+" "+w.lemma+".",ind,"나는 "+w.meaning+" 하나를 찾고 있어.","단수 명사 앞의 부정관사를 확인하세요."]].forEach((x,i)=>{const q=makeBlankQuestion(w.id+"|n|"+i,x[0],x[1],x[2],"명사의 성과 수에 맞는 관사를 선택하는 상황","명사 · 관사와 성·수 일치",x[3],[x[1],art,ind,pl].filter((v,j,a)=>a.indexOf(v)===j));if(q)out.push(q);});
  }else if(w.category==="형용사"){
   const fs=adjectiveForms(w),pick=(g,n)=>w.lemma.endsWith("o")?(g==="f"?fs[n==="pl"?3:1]:fs[n==="pl"?2:0]):(n==="pl"?fs[1]:fs[0]);
