@@ -1130,7 +1130,7 @@ installBtn.addEventListener('click',openInstallHelp);
 document.getElementById('closeInstallHelp').addEventListener('click',()=>help.classList.remove('show'));
 help.addEventListener('click',e=>{if(e.target===help)help.classList.remove('show');});
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('Offline cache setup failed',err)));
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(err=>console.warn('Offline cache setup failed',err)));
 }
 
 </script></body></html>
