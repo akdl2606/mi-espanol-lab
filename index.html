@@ -640,7 +640,7 @@ function conjugationSample(w,t,form,i,f){
   negativeImperative:/부정 명령형/
  };
  const samples=w.examples||[];
- let chosen=samples.find(x=>labelsByTense[t]?.test(String(x[2]||"")));
+ let chosen=samples.find(x=>t==="imperative"?(/명령형/.test(String(x[2]||""))&&!/부정/.test(String(x[2]||""))):labelsByTense[t]?.test(String(x[2]||"")));
  // Never borrow a translation from another tense. If there is no matching,
  // manually reviewed source example, show an honest review note instead.
  const arr=f[t]||[];
@@ -678,9 +678,10 @@ function conjugationSample(w,t,form,i,f){
  if(reviewed){
   translation=String(chosen[1]||"").trim();
   if(imperative){
-   // Keep the reviewed imperative meaning; do not invent person changes
-   // from an unrelated indicative example.
-   if(!/명령형/.test(String(chosen[2]||"")))translation="명령형 예문은 개별 검수 후 제공할게요.";
+   // Only show a reviewed command translation for the same grammatical person.
+   const commandPerson=String(chosen[2]||"").match(/(?:·|,)\s*(tú|usted|nosotros|vosotros|ustedes)\b/i);
+   const commandIndex={tú:0,usted:1,nosotros:2,vosotros:3,ustedes:4};
+   if(!commandPerson||commandIndex[commandPerson[1].toLowerCase()]!==i)translation="이 인칭의 명령형 예문은 자체 번역 검수 후 추가할게요.";
   }else{
    // Replace the source example's subject exactly once, without a global-RegExp
    // lastIndex leak between rows.
