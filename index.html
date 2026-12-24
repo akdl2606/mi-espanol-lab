@@ -655,6 +655,7 @@ function conjugationSample(w,t,form,i,f){
   const fallback={ir:"al centro",tener:"tiempo",hacer:"la tarea",hablar:"con Ana",comer:"en casa",vivir:"en Madrid",venir:"a casa",leer:"un libro",escribir:"un mensaje",trabajar:"mucho",viajar:"a España",estudiar:"español"};
   tail=fallback[w.id]||"cada día";
  }
+ if(imperative&&!hasTenseSample){const commandContext={ir:"al centro",venir:"a casa",ser:"feliz",estar:"en casa",hacer:"la tarea",hablar:"conmigo",comer:"aquí",leer:"este libro",escribir:"un mensaje"};tail=commandContext[w.id]||"";}
  let sentence="";
  const phrase=form+(tail?" "+tail:"");
  if(t==="present")sentence="Normalmente, "+subject+" "+phrase+".";
