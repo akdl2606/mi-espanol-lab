@@ -628,6 +628,9 @@ function conjugationSample(w,t,form,i,f){
  const labelsByTense={present:/현재형|현재 직설법/,perfect:/현재완료/,indefinido:/단순과거/,imperfect:/불완료과거/,pluperfect:/과거완료/,future:/미래형|미래 ·/,conditional:/조건법/,subjunctive:/현재 접속법|접속법 현재/,imperfectSubj:/불완료 접속법/,imperative:/긍정 명령형|명령형/,negativeImperative:/부정 명령형/};
  const samples=w.examples||[];
  let chosen=samples.find(x=>labelsByTense[t]?.test(x[2]||""));
+ if(!chosen&&["perfect","pluperfect"].includes(t))chosen=samples.find(x=>/단순과거|과거 사건/.test(x[2]||""));
+ if(!chosen&&t==="conditional")chosen=samples.find(x=>/미래/.test(x[2]||""));
+ if(!chosen&&["subjunctive","imperfectSubj"].includes(t))chosen=samples.find(x=>/현재형|현재 직설/.test(x[2]||""));
  if(!chosen)chosen=samples[0]||null;
  let tail="";
  if(w.id==="ser")tail="feliz";
@@ -653,10 +656,11 @@ function conjugationSample(w,t,form,i,f){
  }
  let sentence="";
  const phrase=form+(tail?" "+tail:"");
- if(t==="present"||t==="perfect")sentence=subject+" "+phrase+".";
+ if(t==="present")sentence="Normalmente, "+subject+" "+phrase+".";
+ else if(t==="perfect")sentence="Hoy "+subject+" "+phrase+".";
  else if(t==="indefinido")sentence="Ayer "+subject+" "+phrase+".";
  else if(t==="imperfect")sentence="Antes "+subject+" "+phrase+".";
- else if(t==="pluperfect")sentence="Ya "+subject+" "+phrase+".";
+ else if(t==="pluperfect")sentence=subject+" ya "+phrase+".";
  else if(t==="future")sentence="Mañana "+subject+" "+phrase+".";
  else if(t==="conditional")sentence=subject+" "+phrase+", si tuviera tiempo.";
  else if(t==="subjunctive")sentence="Espero que "+subject+" "+phrase+".";
@@ -666,8 +670,9 @@ function conjugationSample(w,t,form,i,f){
  const subjectRegex=/^(보통 |자주 |어제 |예전에는 |내일 |오늘 |이미 )?(나는|너는|그는|그녀는|우리는|너희는|그들은|여러분은)/;
  if(subjectRegex.test(translation))translation=translation.replace(subjectRegex,(_,prefix="")=>prefix+koSubject);
  else translation=koSubject+" "+translation;
- if(t==="perfect"&&!/오늘|방금/.test(translation))translation="오늘 "+translation;
- if(t==="pluperfect"&&!/이미/.test(translation))translation="그 전에 이미 "+translation;
+ if(t==="perfect")translation="오늘 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |이미 )/,"");
+ if(t==="pluperfect")translation="그 전에 이미 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |오늘 )/,"");
+ if(t==="conditional")translation="시간이 있다면 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |오늘 )/,"").replace(/거야\.?$/,"텐데.");
  return '<div class="conj-example"><span class="es">Ej. '+esc(sentence)+'</span><span class="ko">'+esc(translation)+'</span></div>';
 }
 function renderConjugation(w,f){const t=currentTense,arr=f[t],labels=t==="imperative"||t==="negativeImperative"?["tú","usted","nosotros/as","vosotros/as","ustedes"]:people;let html=`<div class="conj-desc">${tenseInfo[t][1]}</div><div class="table-wrap"><table class="conj-table"><thead><tr><th>인칭</th><th>활용형</th><th class="conj-example-head">예문 · 뜻</th></tr></thead><tbody>${arr.map((v,i)=>{const sample=conjugationSample(w,t,v,i,f);return `<tr><td>${labels[i]}</td><td><strong>${esc(v)}</strong><div class="conj-example-mobile">${sample}</div></td><td class="conj-example-cell">${sample}</td></tr>`}).join("")}</tbody></table></div>`;if(t==="present"&&w.id==="ir")html+='<div class="callout">현재형은 불규칙합니다. <strong>yo → voy</strong>, <strong>tú → vas</strong>, <strong>vosotros → vais</strong>를 기억하세요.</div>';if(t==="indefinido"&&(w.id==="ir"||w.id==="ser"))html+='<div class="callout"><strong>주의:</strong> ir와 ser는 단순과거 형태가 같습니다. 문맥으로 의미를 구분합니다.</div>';if(t==="imperative")html+='<div class="callout">긍정 명령형의 tú 형태는 동사마다 불규칙할 수 있습니다. 부정 명령형에서는 접속법 현재 형태를 사용합니다.</div>';if(t==="negativeImperative")html+='<div class="callout">부정 명령형은 no + 현재 접속법 형태입니다.</div>';document.getElementById("conjContent").innerHTML=html;document.querySelectorAll("[data-tense]").forEach(b=>b.onclick=()=>{currentTense=b.dataset.tense;renderConjugation(w,f);document.querySelectorAll("[data-tense]").forEach(x=>x.classList.toggle("active",x.dataset.tense===currentTense))})}
