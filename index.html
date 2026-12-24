@@ -632,14 +632,14 @@ function conjugationSample(w,t,form,i,f){
  if(!chosen&&t==="conditional")chosen=samples.find(x=>/미래/.test(x[2]||""));
  if(!chosen&&["subjunctive","imperfectSubj"].includes(t))chosen=samples.find(x=>/현재형|현재 직설/.test(x[2]||""));
  const hasTenseSample=!!chosen;
- if(!chosen&&!imperative)chosen=samples[0]||null;
+ if(!chosen)chosen=samples[0]||null;
  let tail="";
  if(w.id==="ser")tail="feliz";
  else if(w.id==="estar")tail="en casa";
  else if(w.id==="gustar")tail="la música";
  else{
   const candidates=Object.values(f).flat().filter(x=>typeof x==="string"&&x.trim()).sort((a,b)=>b.length-a.length);
-  for(const sample of samples){
+  for(const sample of [chosen].filter(Boolean)){
    const sentence=String(sample[0]||"").replace(/[¿¡]/g,"");
    for(const candidate of candidates){
     const at=sentence.toLowerCase().indexOf(candidate.toLowerCase());
