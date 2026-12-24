@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mi-espanol-lab-v26';
+const CACHE_NAME = 'mi-espanol-lab-v27';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
