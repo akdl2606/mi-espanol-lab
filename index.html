@@ -670,9 +670,11 @@ function conjugationSample(w,t,form,i,f){
  else sentence="¡"+phrase+"!";
  let translation=chosen?String(chosen[1]||""):String(w.meaning||"");
  if(imperative&&!hasTenseSample)translation="뜻: "+String(w.meaning||"");
- const subjectRegex=/^(보통 |자주 |어제 |예전에는 |내일 |오늘 |이미 )?(나는|너는|그는|그녀는|우리는|너희는|그들은|여러분은)/;
- if(!imperative){if(subjectRegex.test(translation))translation=translation.replace(subjectRegex,(_,prefix="")=>prefix+koSubject);
- else translation=koSubject+" "+translation;}
+ const subjectRegex=/(나는|너는|그는\/그녀는|그는|그녀는|우리는|너희는|그들은|여러분은)/g;
+ if(!imperative){
+  if(subjectRegex.test(translation))translation=translation.replace(subjectRegex,koSubject);
+  else translation=koSubject+" "+translation;
+ }
  if(t==="perfect")translation="오늘 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |이미 )/,"");
  if(t==="pluperfect")translation="그 전에 이미 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |오늘 )/,"");
  if(t==="conditional")translation="시간이 있다면 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |오늘 )/,"").replace(/거야\.?$/,"텐데.");
