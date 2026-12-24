@@ -625,13 +625,14 @@ function conjugationHTML(w){if(w.kind==="verb")return `<div class="section-head"
 function conjugationSample(w,t,form,i,f){
  const subjects=["yo","tú","él","nosotros","vosotros","ellos"],koSubjects=["나는","너는","그는/그녀는","우리는","너희는","그들은"];
  const imperative=t==="imperative"||t==="negativeImperative",subject=imperative?"":(subjects[i]||"yo"),koSubject=koSubjects[i]||"나는";
- const labelsByTense={present:/현재형|현재 직설법/,perfect:/현재완료/,indefinido:/단순과거/,imperfect:/불완료과거/,pluperfect:/과거완료/,future:/미래형|미래 ·/,conditional:/조건법/,subjunctive:/현재 접속법|접속법 현재/,imperfectSubj:/불완료 접속법/,imperative:/긍정 명령형|명령형/,negativeImperative:/부정 명령형/};
+ const labelsByTense={present:/현재형|현재 직설법/,perfect:/현재완료/,indefinido:/단순과거/,imperfect:/불완료과거/,pluperfect:/과거완료/,future:/미래형|미래 ·/,conditional:/조건법/,subjunctive:/현재 접속법|접속법 현재/,imperfectSubj:/불완료 접속법/,imperative:/명령형/,negativeImperative:/부정 명령형/};
  const samples=w.examples||[];
- let chosen=samples.find(x=>labelsByTense[t]?.test(x[2]||""));
+ let chosen=samples.find(x=>t==="imperative"?(/명령형/.test(x[2]||"")&&!/부정/.test(x[2]||"")):labelsByTense[t]?.test(x[2]||""));
  if(!chosen&&["perfect","pluperfect"].includes(t))chosen=samples.find(x=>/단순과거|과거 사건/.test(x[2]||""));
  if(!chosen&&t==="conditional")chosen=samples.find(x=>/미래/.test(x[2]||""));
  if(!chosen&&["subjunctive","imperfectSubj"].includes(t))chosen=samples.find(x=>/현재형|현재 직설/.test(x[2]||""));
- if(!chosen)chosen=samples[0]||null;
+ const hasTenseSample=!!chosen;
+ if(!chosen&&!imperative)chosen=samples[0]||null;
  let tail="";
  if(w.id==="ser")tail="feliz";
  else if(w.id==="estar")tail="en casa";
@@ -667,9 +668,10 @@ function conjugationSample(w,t,form,i,f){
  else if(t==="imperfectSubj")sentence="Si "+subject+" "+phrase+", sería genial.";
  else sentence="¡"+phrase+"!";
  let translation=chosen?String(chosen[1]||""):String(w.meaning||"");
+ if(imperative&&!hasTenseSample)translation="뜻: "+String(w.meaning||"");
  const subjectRegex=/^(보통 |자주 |어제 |예전에는 |내일 |오늘 |이미 )?(나는|너는|그는|그녀는|우리는|너희는|그들은|여러분은)/;
- if(subjectRegex.test(translation))translation=translation.replace(subjectRegex,(_,prefix="")=>prefix+koSubject);
- else translation=koSubject+" "+translation;
+ if(!imperative){if(subjectRegex.test(translation))translation=translation.replace(subjectRegex,(_,prefix="")=>prefix+koSubject);
+ else translation=koSubject+" "+translation;}
  if(t==="perfect")translation="오늘 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |이미 )/,"");
  if(t==="pluperfect")translation="그 전에 이미 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |오늘 )/,"");
  if(t==="conditional")translation="시간이 있다면 "+translation.replace(/^(보통 |자주 |어제 |예전에는 |내일 |오늘 )/,"").replace(/거야\.?$/,"텐데.");
